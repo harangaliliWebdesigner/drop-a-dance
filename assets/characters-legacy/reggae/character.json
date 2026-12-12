@@ -1,0 +1,164 @@
+{
+ "id": "reggae",
+ "name": "Reggae",
+ "type": "raster",
+ "version": 2,
+ "canvas": {
+  "width": 555,
+  "height": 772
+ },
+ "parts": {
+  "head": {
+   "file": "head.png",
+   "x": 83,
+   "y": 20
+  },
+  "torso": {
+   "file": "torso.png",
+   "x": 125,
+   "y": 295
+  },
+  "upper-arm-L": {
+   "file": "upper-arm-L.png",
+   "x": 54,
+   "y": 295
+  },
+  "forearm-L": {
+   "file": "forearm-L.png",
+   "x": 50,
+   "y": 383
+  },
+  "hand-L": {
+   "file": "hand-L.png",
+   "x": 20,
+   "y": 447
+  },
+  "upper-arm-R": {
+   "file": "upper-arm-R.png",
+   "x": 406,
+   "y": 297
+  },
+  "forearm-R": {
+   "file": "forearm-R.png",
+   "x": 446,
+   "y": 383
+  },
+  "hand-R": {
+   "file": "hand-R.png",
+   "x": 449,
+   "y": 447
+  },
+  "upper-leg-L": {
+   "file": "upper-leg-L.png",
+   "x": 149,
+   "y": 471
+  },
+  "lower-leg-L": {
+   "file": "lower-leg-L.png",
+   "x": 157,
+   "y": 565
+  },
+  "foot-L": {
+   "file": "foot-L.png",
+   "x": 128,
+   "y": 635
+  },
+  "upper-leg-R": {
+   "file": "upper-leg-R.png",
+   "x": 281,
+   "y": 471
+  },
+  "lower-leg-R": {
+   "file": "lower-leg-R.png",
+   "x": 289,
+   "y": 565
+  },
+  "foot-R": {
+   "file": "foot-R.png",
+   "x": 298,
+   "y": 635
+  }
+ },
+ "pivots": {
+  "neck": [
+   276,
+   295
+  ],
+  "shoulder-L": [
+   125,
+   350
+  ],
+  "shoulder-R": [
+   441,
+   350
+  ],
+  "elbow-L": [
+   85,
+   420
+  ],
+  "elbow-R": [
+   481,
+   420
+  ],
+  "wrist-L": [
+   66,
+   477
+  ],
+  "wrist-R": [
+   489,
+   477
+  ],
+  "hip-L": [
+   225,
+   520
+  ],
+  "hip-R": [
+   330,
+   520
+  ],
+  "knee-L": [
+   213,
+   620
+  ],
+  "knee-R": [
+   346,
+   620
+  ],
+  "ankle-L": [
+   200,
+   690
+  ],
+  "ankle-R": [
+   360,
+   690
+  ],
+  "shoulder-mid": [
+   278,
+   350
+  ],
+  "hip-mid": [
+   278,
+   520
+  ]
+ },
+ "zOrder": [
+  "foot-R",
+  "lower-leg-R",
+  "upper-leg-R",
+  "foot-L",
+  "lower-leg-L",
+  "upper-leg-L",
+  "head",
+  "torso",
+  "hand-R",
+  "forearm-R",
+  "upper-arm-R",
+  "hand-L",
+  "forearm-L",
+  "upper-arm-L"
+ ],
+ "groundY": 747,
+ "centerX": 278,
+ "shoulderWidthRef": 316,
+ "heightRef": 727
+}

@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset="utf-8"><title>puppet test</title><body style="margin:0;background:#2a2230;color:#fff;font:12px sans-serif"><div id="g" style="display:flex;flex-wrap:wrap;gap:6px;padding:6px"></div>
+<script type="module">
+import { loadCard, renderCard } from "./src/card.js"; import { loadRig } from "./src/rig.js"; import { idle, synth } from "./src/pose.js";
+const Q=new URLSearchParams(location.search), id=Q.get("id")||"pop80", CW=+(Q.get("w")||260), set=Q.get("set")||"turn";
+const [{card,img},rig]=await Promise.all([loadCard(id),loadRig(`assets/characters/${id}/`)]);
+const norm={ref:{x:.28125,y:.58},torso:.26};
+const cases={
+ turn:[-1,-.6,0,.6,1].map(v=>({n:"turn "+v,aux:{101:[v,0]}})),
+ yaw:[-1,-.6,0,.6,1].map(v=>({n:"yaw "+v,aux:{100:[v,0]}})),
+ face:[{n:"happy",aux:{103:[.05,0]}},{n:"laugh",aux:{103:[.35,.7]}},{n:"wink",aux:{103:[.05,.4],104:[.9,0]}},{n:"excited",aux:{103:[.9,.5]}},{n:"look L",aux:{100:[-.9,0],103:[.05,0]}},{n:"look R",aux:{100:[.9,0],103:[.05,0]}}],
+ hands:[1,2,3,4,5,6,7,8].map(g=>({n:"gesture "+g,aux:{102:[g,g]},pose:"up"})),
+ mix:[{n:"turn.7 yaw.5",aux:{101:[.7,.2],100:[.5,.1]},pose:"synth"},{n:"turn-.7 yaw-.5 laugh",aux:{101:[-.7,-.2],100:[-.5,0],103:[.4,.8]},pose:"synth"},{n:"pitch down",aux:{100:[0,.9]}}]};
+const P=o=>{const L={};for(const [k,v] of Object.entries(o))L[k]={x:v[0],y:v[1]};return L};
+for(const c of cases[set].filter(c=>!Q.get("only")||c.n===Q.get("only"))){
+  const wrap=document.createElement("div"); wrap.innerHTML=`<div>${c.n}</div>`; const cv=document.createElement("canvas"); cv.width=CW; cv.height=CW*1.5; wrap.append(cv); document.getElementById("g").append(wrap);
+  const ctx=cv.getContext("2d"); ctx.setTransform(CW/1080,0,0,CW/1080,0,0);
+  let L=c.pose==="synth"?synth(.4,1):idle(0,1); if(c.pose==="up"){L=P({0:[.5,.2],7:[.53,.2],8:[.47,.2],11:[.59,.32],12:[.41,.32],13:[.68,.22],14:[.32,.22],15:[.72,.1],16:[.28,.1],23:[.55,.58],24:[.45,.58],25:[.57,.73],26:[.43,.73],27:[.58,.88],28:[.42,.88]});}
+  for(const [k,v] of Object.entries(c.aux||{})) L[k]={x:v[0],y:v[1]};
+  renderCard(ctx,{card,img,rig,headline:"",message:"",brand:false,mode:"studio"},0.5,L,.5625,norm);
+}
+document.title="done";
+</script>

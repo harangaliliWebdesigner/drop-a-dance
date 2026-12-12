@@ -1,0 +1,112 @@
+{
+ "id": "grunge",
+ "character": "grunge",
+ "name": "90's Grunge",
+ "size": {
+  "width": 1080,
+  "height": 1620
+ },
+ "duration": 6,
+ "fps": 30,
+ "fonts": [
+  "Heebo",
+  "Rubik"
+ ],
+ "layers": {
+  "background": "background.svg",
+  "decor": [
+   {
+    "file": "decor-0-note.svg",
+    "x": 826,
+    "y": 399,
+    "width": 88,
+    "z": "back",
+    "anim": {
+     "type": "float",
+     "amplitude": 12,
+     "speed": 0.55
+    }
+   },
+   {
+    "file": "decor-1-note.svg",
+    "x": 164,
+    "y": 607,
+    "width": 68,
+    "z": "back",
+    "anim": {
+     "type": "float",
+     "amplitude": 10,
+     "speed": 0.7
+    }
+   }
+  ]
+ },
+ "characterPlacement": {
+  "x": 540,
+  "y": 1330,
+  "height": 1000
+ },
+ "studioPlacement": {
+  "x": 540,
+  "y": 1520,
+  "height": 1220
+ },
+ "cam": {
+  "x": 808,
+  "y": 1005,
+  "width": 236,
+  "height": 315,
+  "radius": 26
+ },
+ "text": {
+  "headline": {
+   "box": {
+    "x": 40,
+    "y": 70,
+    "width": 1000,
+    "height": 260
+   },
+   "maxLines": 2,
+   "font": {
+    "family": "Rubik",
+    "weight": 800
+   },
+   "size": 170,
+   "color": "#F8E7CB",
+   "align": "center",
+   "rotate": 0,
+   "stroke": "#5A2C1C",
+   "strokeWidth": 17,
+   "presetEn": "I love you!",
+   "presetHe": "אוהב אותך!"
+  },
+  "message": {
+   "box": {
+    "x": 70,
+    "y": 1330,
+    "width": 940,
+    "height": 170
+   },
+   "maxLines": 2,
+   "font": {
+    "family": "Heebo",
+    "weight": 800
+   },
+   "size": 70,
+   "color": "#F8E7CB",
+   "align": "center",
+   "presetEn": "Truly and your way.",
+   "presetHe": "הכי אמיתי ובדרך שלך!"
+  }
+ },
+ "brand": {
+  "y": 1560,
+  "size": 30,
+  "color": "#F8E7CB",
+  "opacity": 0.92
+ },
+ "defaults": {
+  "headline": "אוהב אותך!",
+  "message": "הכי אמיתי ובדרך שלך!"
+ }
+}

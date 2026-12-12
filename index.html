@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#FD2B8E"><meta name="description" content="Drop-a-Dance: dance in front of your camera, watch a character copy your moves, and send it as a dancing greeting card."><link rel="icon" href="assets/brand/icon-192.png"><link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<title>Drop-a-Dance – Dance it. Send it.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&family=Heebo:wght@400;500;700;800&family=Gveret+Levin&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4.5 7.5 12l7.5 7.5"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5m0-5-5 5"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V5.5l10-2v12"/><ellipse cx="6.5" cy="17.5" rx="2.7" ry="2.2"/><ellipse cx="16.5" cy="15.5" rx="2.7" ry="2.2"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5h3.2l1.6-2.5h7.4l1.6 2.5h3.2v10.5h-17z"/><circle cx="12" cy="13.5" r="3.4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><path d="m4 20 16-16"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4.5l3 1.5M9.5 3h5"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 3 3 7z"/><path d="m10 13.5 5-5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5 14.6 9.4 21.5 12l-6.9 2.6L12 21.5 9.4 14.6 2.5 12l6.9-2.6z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-dance" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><path d="M12 8v6.5M12 9.5 6 5.5M12 9.5l6-4M12 14.5l-4 6M12 14.5l4.5 5.5"/></symbol>
+<symbol id="i-choose" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21c.8-4.5 4-6.5 7.5-6.5s6.7 2 7.5 6.5"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M8 17V5l11-2v11"/><circle cx="6" cy="17.5" r="2.5"/><circle cx="17" cy="14.5" r="2.5"/></symbol>
+</defs></svg>
+
+<section id="home" class="scr"><div class="wrap">
+  <div class="top"><img class="logo big" id="logoHome" src="assets/brand/logo.png" alt="Drop-a-Dance" width="640" height="400"></div>
+  <div class="hero"><canvas id="cHero" width="600" height="700"></canvas><svg class="fl f1"><use href="#i-star"/></svg><svg class="fl f2"><use href="#i-note"/></svg></div>
+  <h1 id="hH1"></h1>
+  <p class="sub" id="hSub"></p><p class="sub dim" id="hSub2"></p>
+  <ol class="steps" id="hSteps"></ol>
+  <button class="btn big" id="bGo"></button>
+</div></section>
+
+<section id="chars" class="scr"><div class="wrap wide">
+  <div class="top"><button class="btn ico" data-back="home" aria-label="Back"><svg><use href="#i-back"/></svg></button><img class="logo sm" src="assets/brand/logo-sm.png" alt="Drop-a-Dance" width="112" height="70"><span class="sp"></span></div>
+  <h2 id="cTitle"></h2>
+  <div class="rowlbl" id="cLbl1"></div><div class="car" id="car"></div>
+  <div class="rowlbl" id="cLbl2"></div><div class="car" id="car2"></div>
+  <div class="cinfo"><div class="cname" id="cName"></div><div class="ctag" id="cTag"></div>
+    <button class="chip" id="bHear"><svg><use href="#i-music"/></svg><span id="cMusic"></span></button></div>
+  <button class="btn big" id="bPick"></button>
+  <svg class="fl f1"><use href="#i-star"/></svg><svg class="fl f2"><use href="#i-note"/></svg><svg class="fl f3"><use href="#i-star"/></svg>
+</div></section>
+
+<section id="studio" class="scr"><div class="wrap studio">
+  <div class="top"><button class="btn ico" id="bBackStudio" aria-label="Back"><svg><use href="#i-back"/></svg></button>
+    <div class="timer"><svg><use href="#i-timer"/></svg><b id="tTime">1:00</b></div>
+    <div class="row g"><button class="btn ico" id="bCamHide" aria-label="Hide camera preview"><svg><use href="#i-eye"/></svg></button><button class="btn ico" id="bMute" aria-label="Mute"><svg><use href="#i-sound"/></svg></button></div></div>
+  <div class="stagewrap"><div class="stagebox"><canvas id="cStudio" width="720" height="1080"></canvas>
+    <div class="pill" id="pill"></div><div class="cam" id="camBox"><video id="cam" playsinline muted></video></div><div class="cd" id="cd"><span></span></div>
+    <div class="intro" id="intro"><svg class="big-ico"><use href="#i-dance"/></svg><h2 id="iH"></h2><p id="iP"></p><p class="priv" id="iPriv"></p><p class="err" id="iErr"></p>
+      <button class="btn big" id="bAllow"></button><button class="btn alt big" id="bDemo"></button></div></div></div>
+  <div class="row chips" id="durs" role="group" aria-label="Session length"></div>
+  <label class="vol"><svg><use href="#i-sound"/></svg><input type="range" id="vol" min="0" max="1" step="0.05" value="0.8" aria-label="Volume"></label>
+  <button class="btn big" id="bStart"></button>
+</div></section>
+
+<section id="trim" class="scr"><div class="wrap">
+  <div class="top"><button class="btn ico" id="bTrBack" aria-label="Record again"><svg><use href="#i-back"/></svg></button><h2 id="trT"></h2><span class="sp"></span></div>
+  <p class="sub" id="trS"></p>
+  <div class="phone"><canvas id="cTrim" width="540" height="810"></canvas></div>
+  <div class="tl" id="tl"><canvas id="cTl"></canvas><i class="dim l" id="tlDl"></i><i class="dim r" id="tlDr"></i>
+    <div class="win" id="tlWin"><button class="hd l" id="hdL" role="slider" aria-label="Start of the clip"></button><button class="hd r" id="hdR" role="slider" aria-label="End of the clip"></button></div><b class="ph" id="tlPh"></b></div>
+  <div class="trinfo"><span id="trFrom">0:00</span><b id="trLen"></b><span id="trTo">0:06</span></div>
+  <div class="row g chips"><button class="chip" id="bTrPlay"><svg><use href="#i-pause"/></svg><span></span></button><button class="chip" id="bTrAuto"><svg><use href="#i-star"/></svg><span></span></button></div>
+  <button class="btn big pink" id="bTrOk"></button>
+</div></section>
+
+<section id="hl" class="scr"><div class="wrap">
+  <h2 id="hlT"></h2><p class="sub" id="hlS"></p>
+  <div class="phone"><canvas id="cHl" width="540" height="810"></canvas><a class="brandlink" id="lnHl" target="_blank" rel="noopener"></a></div>
+  <button class="chip camtog" id="bHlTrim"><svg><use href="#i-timer"/></svg><span></span></button>
+  <button class="chip camtog" id="bHlCam" hidden><svg><use href="#i-camera"/></svg><span></span></button><p class="camnote" id="hlCamNote" hidden></p>
+  <button class="btn big" id="bHlCard"></button>
+  <div class="row"><button class="btn alt" id="bHlShare"></button><button class="btn alt" id="bHlAgain"></button></div>
+</div></section>
+
+<section id="editor" class="scr"><div class="wrap">
+  <div class="top"><button class="btn ico" data-back="hl" aria-label="Back"><svg><use href="#i-back"/></svg></button><h2 id="eT"></h2><span class="sp"></span></div>
+  <div class="phone sm"><canvas id="cEd" width="540" height="810"></canvas><a class="brandlink" id="lnEd" target="_blank" rel="noopener"></a></div>
+  <label class="fld"><span id="eH"></span><input id="inHead" maxlength="40" dir="auto" autocomplete="off"></label>
+  <div class="chips scroll" id="prE"></div><div class="chips scroll" id="prH" dir="rtl"></div>
+  <label class="fld"><span id="eM"></span><textarea id="inMsg" maxlength="90" rows="2" dir="auto"></textarea></label>
+  <div class="fld"><span id="eTpl"></span><div class="tpls" id="tpls"></div></div>
+  <div class="row g chips"><button class="chip" id="bEdMusic"><svg><use href="#i-music"/></svg><span id="eMu"></span></button><button class="chip" id="bEdCam" hidden><svg><use href="#i-camera"/></svg><span></span></button></div><p class="camnote" id="edCamNote" hidden></p>
+  <button class="btn big pink" id="bSend"></button>
+</div></section>
+
+<section id="making" class="scr"><div class="wrap center"><h2 id="mkT"></h2><div class="bar"><i id="barFill"></i></div><div class="msg" id="mkMsg"></div></div></section>
+
+<section id="result" class="scr"><div class="wrap">
+  <h2 id="rsT"></h2><div class="vid"><video id="rv" playsinline controls loop muted></video></div>
+  <button class="btn big pink" id="bShare"></button>
+  <div class="row"><button class="btn alt" id="bDl"></button><button class="btn alt" id="bEdit"></button></div>
+  <button class="btn alt" id="bAgain2"></button><div class="msg" id="rsMsg"></div>
+</div></section>
+
+<div class="sheet-bg" id="sheetBg" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <canvas id="cSheet" width="300" height="450"></canvas>
+  <div class="plus-tag">PLUS</div><h2 id="shT"></h2><p class="sub" id="shS"></p><ul class="perks" id="shPerks"></ul><p class="thanks" id="shThanks" hidden></p>
+  <button class="btn big" id="bShCta"></button><button class="btn alt big" id="bShWait"></button><button class="link" id="bShLater"></button></div></div>
+<script type="module" src="src/main.js"></script>
+</body></html>

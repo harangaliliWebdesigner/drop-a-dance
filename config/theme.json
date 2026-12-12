@@ -1,0 +1,201 @@
+{
+ "brand": "Drop-a-Dance",
+ "publicUrl": "",
+ "colors": {
+  "pink": "#FD2B8E",
+  "plum": "#3C0F2B",
+  "cream": "#FFF3DC",
+  "paper": "#FFF8EA"
+ },
+ "fonts": {
+  "display": "Fraunces",
+  "ui": "Heebo"
+ },
+ "plus": {
+  "price": "₪9.90/month",
+  "waitlistEmailEndpoint": ""
+ },
+ "dev": {
+  "premiumOverride": false,
+  "note": "Open the app with ?dev=premium to unlock premium characters and durations without payment. ?fast=6 shortens sessions 6x for testing."
+ },
+ "durations": [
+  {
+   "seconds": 60,
+   "label": "1:00",
+   "premium": false
+  },
+  {
+   "seconds": 180,
+   "label": "3:00",
+   "premium": true
+  },
+  {
+   "seconds": 300,
+   "label": "5:00",
+   "premium": true
+  },
+  {
+   "seconds": 600,
+   "label": "10:00",
+   "premium": true
+  }
+ ],
+ "export": {
+  "width": 720,
+  "height": 1080,
+  "fps": 30,
+  "highlightSeconds": 6,
+  "minTrimSeconds": 2,
+  "maxTrimSeconds": 15
+ },
+ "share": {
+  "text": "I sent you my moves with Drop-a-Dance"
+ },
+ "presets": {
+  "en": [
+   "Happy Birthday!",
+   "Good Morning!",
+   "Have a Beautiful Day!",
+   "Sending You Love!",
+   "Good Vibes Only!",
+   "You Got This!",
+   "Mazal Tov!"
+  ],
+  "he": [
+   "מזל טוב!",
+   "יום הולדת שמח!",
+   "שיהיה לך יום מקסים!",
+   "בוקר טוב!",
+   "שולחים לך אהבה!",
+   "שתמיד תרקדו לקצב שלכם!"
+  ]
+ },
+ "strings": {
+  "home.h1": "Drop a dance.\nMake their day.",
+  "home.sub": "Pick a character, dance in front of your camera, and watch it copy your moves.",
+  "home.sub2": "Then send it as a dancing greeting card to someone you love.",
+  "home.steps": [
+   "Choose",
+   "Dance",
+   "Send"
+  ],
+  "home.cta": "Let’s Dance!",
+  "chars.title": "Pick your world",
+  "chars.row.flat": "Editorial wide-leg",
+  "chars.row.gouache": "Gouache · more looks",
+  "chars.dance": "Dance as",
+  "chars.locked": "Unlock with Drop-a-Dance Plus",
+  "chars.preview": "Hear it",
+  "chars.stop": "Stop",
+  "plus.title": "Unlock your inner superstar.",
+  "plus.sub": "More personalities. More music. More time to dance.",
+  "plus.perks": [
+   "Unlock exclusive characters",
+   "Discover more musical worlds",
+   "Enjoy longer dance sessions",
+   "Access special greeting card designs"
+  ],
+  "plus.cta": "Unlock Drop-a-Dance Plus",
+  "plus.waitlist": "Join the waitlist",
+  "plus.later": "Maybe later",
+  "plus.thanks": "Drop-a-Dance Plus is coming soon. We noted your interest on this device. Nothing was charged and no account was created.",
+  "studio.intro": "Step back so we can see you, and just move. If your legs are out of the picture, the character dances them for you.",
+  "studio.privacy": "Your camera moves the character. Nothing is uploaded. A tiny preview of you stays on this device so you can choose to add the camera window to your greeting.",
+  "studio.allow": "Allow camera",
+  "studio.demo": "Try demo moves",
+  "studio.start": "Start dancing",
+  "studio.stop": "Finish",
+  "studio.noBody": "Step back so I can see your moves.",
+  "studio.body": "Looking good. Ready to dance?",
+  "studio.demoMode": "Demo moves. Allow the camera to take over.",
+  "studio.dancing": "Keep moving!",
+  "studio.short": "Dance a little longer first.",
+  "hl.title": "Your best moves",
+  "hl.sub": "Here’s the part you picked.",
+  "hl.card": "Make a greeting card",
+  "hl.share": "Share highlight",
+  "hl.again": "Dance again",
+  "ed.title": "Make it yours",
+  "ed.headline": "Headline",
+  "ed.message": "Message",
+  "ed.templates": "Card design",
+  "ed.music": "Music",
+  "ed.cta": "Send my moves",
+  "make.title": "Making your video…",
+  "res.title": "Ready to send!",
+  "res.share": "Send my moves",
+  "res.dl": "Download",
+  "res.again": "Dance again",
+  "res.edit": "Edit card",
+  "studio.upper": "Looking good! Your legs are out of view, so the character will dance them for you.",
+  "hl.camOn": "Camera window: On",
+  "hl.camOff": "Camera window: Off",
+  "hl.camNote": "Adds a small window of you dancing in the corner, so they know it’s really you. It stays on this device unless you share the video.",
+  "ed.link": "The Drop-a-Dance link will work once the site is live.",
+  "res.webm": "This browser made a WebM video, which some phones and WhatsApp can’t play. For an MP4, open Drop-a-Dance in Safari (iPhone) or an up-to-date Chrome.",
+  "trim.title": "Pick your best moment",
+  "trim.sub": "Drag the handles to choose the part you want to send.",
+  "trim.ok": "Use this part",
+  "trim.auto": "Auto-pick",
+  "trim.play": "Play",
+  "trim.pause": "Pause",
+  "trim.again": "Record again",
+  "trim.len": "{s} s",
+  "hl.trim": "Trim clip"
+ },
+ "poseModel": {
+  "preferred": "lite",
+  "minConfidence": 0.5,
+  "variants": {
+   "full": {
+    "local": "assets/models/pose_landmarker_full.task",
+    "cdn": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task"
+   },
+   "lite": {
+    "local": "assets/models/pose_landmarker_lite.task",
+    "cdn": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"
+   }
+  },
+  "wasm": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm",
+  "lib": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs",
+  "face": {
+   "enabled": true,
+   "local": "assets/models/face_landmarker.task",
+   "cdn": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+   "everyMs": 90
+  },
+  "hands": {
+   "enabled": true,
+   "local": "assets/models/gesture_recognizer.task",
+   "cdn": "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task",
+   "everyMs": 110
+  }
+ },
+ "_publicUrl": "Set publicUrl to the live site address (for example https://drop-a-dance.com) once it is online. Until then the brand name in the card sentence is not a working link, and the share text carries no URL.",
+ "card": {
+  "line": "I sent you my moves with",
+  "name": "Drop-a-Dance"
+ },
+ "defaultLang": "he",
+ "camWindow": {
+  "fps": 12,
+  "width": 144,
+  "height": 192,
+  "quality": 0.62
+ },
+ "_extras": "Face expressions (mouth, smile, wink) and hand gestures come from two optional MediaPipe models that load after the body model. They run a few times per second, switch themselves off if the device is too slow or the models cannot load, and the character then falls back to pose-only expressions. Add ?face=0 to the address to switch them off for a test.",
+ "tracking": {
+  "turn": {
+   "dead": 0.14,
+   "gain": 1.4,
+   "maxRad": 0.9,
+   "yawDead": 0.12,
+   "ponyGain": 1
+  }
+ },
+ "characterScale": {
+  "studio": 0.8,
+  "card": 0.9
+ }
+}

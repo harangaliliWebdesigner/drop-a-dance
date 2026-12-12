@@ -1,0 +1,172 @@
+{
+ "id": "glamrock",
+ "character": "glamrock",
+ "name": "Glam Rock",
+ "size": {
+  "width": 1080,
+  "height": 1620
+ },
+ "duration": 6,
+ "fps": 30,
+ "fonts": [
+  "Heebo",
+  "Rubik"
+ ],
+ "layers": {
+  "background": "background.svg",
+  "decor": [
+   {
+    "file": "decor-0-sparkle.svg",
+    "x": 826,
+    "y": 387,
+    "width": 109,
+    "z": "back",
+    "anim": {
+     "type": "pulse",
+     "amplitude": 0.18,
+     "speed": 0.6
+    }
+   },
+   {
+    "file": "decor-1-sparkle.svg",
+    "x": 208,
+    "y": 353,
+    "width": 62,
+    "z": "back",
+    "anim": {
+     "type": "pulse",
+     "amplitude": 0.2,
+     "speed": 0.8
+    }
+   },
+   {
+    "file": "decor-2-sparkle.svg",
+    "x": 903,
+    "y": 509,
+    "width": 57,
+    "z": "back",
+    "anim": {
+     "type": "pulse",
+     "amplitude": 0.2,
+     "speed": 0.9
+    }
+   },
+   {
+    "file": "decor-3-sparkle.svg",
+    "x": 132,
+    "y": 940,
+    "width": 119,
+    "z": "back",
+    "anim": {
+     "type": "pulse",
+     "amplitude": 0.15,
+     "speed": 0.5
+    }
+   },
+   {
+    "file": "decor-4-sparkle.svg",
+    "x": 252,
+    "y": 1080,
+    "width": 57,
+    "z": "back",
+    "anim": {
+     "type": "pulse",
+     "amplitude": 0.2,
+     "speed": 0.7
+    }
+   },
+   {
+    "file": "decor-5-note.svg",
+    "x": 883,
+    "y": 701,
+    "width": 62,
+    "z": "back",
+    "anim": {
+     "type": "float",
+     "amplitude": 12,
+     "speed": 0.5
+    }
+   },
+   {
+    "file": "decor-6-note.svg",
+    "x": 797,
+    "y": 1163,
+    "width": 62,
+    "z": "back",
+    "anim": {
+     "type": "float",
+     "amplitude": 10,
+     "speed": 0.6
+    }
+   }
+  ]
+ },
+ "characterPlacement": {
+  "x": 540,
+  "y": 1330,
+  "height": 1000
+ },
+ "studioPlacement": {
+  "x": 540,
+  "y": 1520,
+  "height": 1220
+ },
+ "cam": {
+  "x": 808,
+  "y": 1005,
+  "width": 236,
+  "height": 315,
+  "radius": 26
+ },
+ "text": {
+  "headline": {
+   "box": {
+    "x": 40,
+    "y": 70,
+    "width": 1000,
+    "height": 260
+   },
+   "maxLines": 2,
+   "font": {
+    "family": "Rubik",
+    "weight": 800
+   },
+   "size": 170,
+   "color": "#FFF3DD",
+   "align": "center",
+   "rotate": -4,
+   "stroke": "#3A1241",
+   "strokeWidth": 17,
+   "presetEn": "Happy Birthday!",
+   "presetHe": "יום הולדת שמח!"
+  },
+  "message": {
+   "box": {
+    "x": 70,
+    "y": 1330,
+    "width": 940,
+    "height": 170
+   },
+   "maxLines": 2,
+   "font": {
+    "family": "Heebo",
+    "weight": 800
+   },
+   "size": 70,
+   "color": "#2A1230",
+   "align": "center",
+   "presetEn": "Always shine like a star!",
+   "presetHe": "שתמיד תזרחו כמו כוכבים!"
+  }
+ },
+ "brand": {
+  "y": 1560,
+  "size": 30,
+  "color": "#2A1230",
+  "opacity": 0.92
+ },
+ "defaults": {
+  "headline": "יום הולדת שמח!",
+  "message": "שתמיד תזרחו כמו כוכבים!"
+ }
+}

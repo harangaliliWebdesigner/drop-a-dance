@@ -1,0 +1,160 @@
+{
+ "id": "reggae",
+ "character": "reggae",
+ "name": "Reggae",
+ "size": {
+  "width": 1080,
+  "height": 1620
+ },
+ "duration": 6,
+ "fps": 30,
+ "fonts": [
+  "Heebo",
+  "Rubik"
+ ],
+ "layers": {
+  "background": "background.svg",
+  "decor": [
+   {
+    "file": "decor-0-note.svg",
+    "x": 200,
+    "y": 441,
+    "width": 62,
+    "z": "back",
+    "anim": {
+     "type": "float",
+     "amplitude": 12,
+     "speed": 0.5
+    }
+   },
+   {
+    "file": "decor-1-note.svg",
+    "x": 841,
+    "y": 571,
+    "width": 68,
+    "z": "back",
+    "anim": {
+     "type": "float",
+     "amplitude": 10,
+     "speed": 0.6
+    }
+   },
+   {
+    "file": "decor-2-note.svg",
+    "x": 914,
+    "y": 844,
+    "width": 62,
+    "z": "back",
+    "anim": {
+     "type": "float",
+     "amplitude": 10,
+     "speed": 0.55
+    }
+   },
+   {
+    "file": "decor-3-rays.svg",
+    "x": 794,
+    "y": 384,
+    "width": 88,
+    "z": "back",
+    "anim": {
+     "type": "spin",
+     "amplitude": 0,
+     "speed": 0.08
+    }
+   },
+   {
+    "file": "decor-4-rays.svg",
+    "x": 138,
+    "y": 696,
+    "width": 78,
+    "z": "back",
+    "anim": {
+     "type": "spin",
+     "amplitude": 0,
+     "speed": -0.08
+    }
+   },
+   {
+    "file": "decor-5-rays.svg",
+    "x": 797,
+    "y": 1173,
+    "width": 78,
+    "z": "back",
+    "anim": {
+     "type": "spin",
+     "amplitude": 0,
+     "speed": 0.08
+    }
+   }
+  ]
+ },
+ "characterPlacement": {
+  "x": 540,
+  "y": 1330,
+  "height": 1000
+ },
+ "studioPlacement": {
+  "x": 540,
+  "y": 1520,
+  "height": 1220
+ },
+ "cam": {
+  "x": 808,
+  "y": 1005,
+  "width": 236,
+  "height": 315,
+  "radius": 26
+ },
+ "text": {
+  "headline": {
+   "box": {
+    "x": 40,
+    "y": 70,
+    "width": 1000,
+    "height": 260
+   },
+   "maxLines": 2,
+   "font": {
+    "family": "Rubik",
+    "weight": 800
+   },
+   "size": 170,
+   "color": "#2E7D3E",
+   "align": "center",
+   "rotate": -2,
+   "stroke": "#F9E7A0",
+   "strokeWidth": 17,
+   "presetEn": "Happy Day!",
+   "presetHe": "יום שמח!"
+  },
+  "message": {
+   "box": {
+    "x": 70,
+    "y": 1330,
+    "width": 940,
+    "height": 170
+   },
+   "maxLines": 2,
+   "font": {
+    "family": "Heebo",
+    "weight": 800
+   },
+   "size": 70,
+   "color": "#FFF4C2",
+   "align": "center",
+   "presetEn": "A calm day with good vibes!",
+   "presetHe": "יום של רוגע וייב טוב!"
+  }
+ },
+ "brand": {
+  "y": 1560,
+  "size": 30,
+  "color": "#FFF4C2",
+  "opacity": 0.92
+ },
+ "defaults": {
+  "headline": "יום שמח!",
+  "message": "יום של רוגע וייב טוב!"
+ }
+}

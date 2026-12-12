@@ -1,0 +1,428 @@
+{
+ "id": "pop80",
+ "name": "80s Pop",
+ "type": "puppet",
+ "version": 3,
+ "canvas": {
+  "width": 1000,
+  "height": 1500
+ },
+ "centerX": 500,
+ "groundY": 1287,
+ "images": {
+  "head": [
+   250,
+   299
+  ],
+  "body": [
+   225,
+   310
+  ],
+  "ponytail": [
+   320,
+   328
+  ],
+  "sunglasses": [
+   291,
+   105
+  ],
+  "sweatband": [
+   297,
+   116
+  ],
+  "shoe-1": [
+   182,
+   140
+  ],
+  "shoe-2": [
+   181,
+   139
+  ],
+  "shoe-3": [
+   125,
+   158
+  ],
+  "shoe-4": [
+   184,
+   146
+  ],
+  "arm-L": [
+   150,
+   352
+  ],
+  "arm-R": [
+   150,
+   349
+  ],
+  "leg-L": [
+   130,
+   430
+  ],
+  "leg-R": [
+   130,
+   432
+  ],
+  "hand-relaxed-L": [
+   95,
+   108
+  ],
+  "hand-relaxed-R": [
+   96,
+   110
+  ],
+  "hand-open": [
+   181,
+   223
+  ],
+  "hand-point": [
+   155,
+   214
+  ],
+  "hand-thumb": [
+   168,
+   187
+  ],
+  "hand-peace": [
+   133,
+   226
+  ],
+  "hand-fist": [
+   143,
+   180
+  ],
+  "hand-rock": [
+   144,
+   213
+  ],
+  "hand-snap": [
+   149,
+   208
+  ],
+  "hand-dpoint": [
+   169,
+   206
+  ],
+  "feat-happy": [
+   250,
+   299
+  ],
+  "feat-laugh": [
+   250,
+   299
+  ],
+  "feat-wink": [
+   250,
+   299
+  ],
+  "feat-left": [
+   250,
+   299
+  ],
+  "feat-right": [
+   250,
+   299
+  ],
+  "feat-excited": [
+   250,
+   299
+  ]
+ },
+ "hipMid": [
+  500,
+  800
+ ],
+ "body": {
+  "img": "body",
+  "pos": [
+   387.5,
+   538
+  ],
+  "anchors": {
+   "hip": [
+    112.5,
+    262
+   ],
+   "neck": [
+    112.5,
+    30
+   ],
+   "shoulderL": [
+    38,
+    100
+   ],
+   "shoulderR": [
+    187,
+    100
+   ],
+   "hipL": [
+    72.0,
+    262
+   ],
+   "hipR": [
+    153.0,
+    262
+   ]
+  }
+ },
+ "head": {
+  "img": "head",
+  "pos": [
+   375.0,
+   300
+  ],
+  "anchor": [
+   125,
+   268
+  ],
+  "faceCenter": [
+   125,
+   150
+  ],
+  "glasses": {
+   "img": "sunglasses",
+   "cx": 124,
+   "cy": 143,
+   "width": 176
+  },
+  "band": {
+   "img": "sweatband",
+   "cx": 125,
+   "cy": 66,
+   "width": 206
+  },
+  "features": {
+   "happy": "feat-happy",
+   "laugh": "feat-laugh",
+   "wink": "feat-wink",
+   "left": "feat-left",
+   "right": "feat-right",
+   "excited": "feat-excited"
+  },
+  "faces": {
+   "happy": {
+    "glasses": true
+   },
+   "wink": {
+    "glasses": true
+   },
+   "laugh": {
+    "glasses": false
+   },
+   "left": {
+    "glasses": false
+   },
+   "right": {
+    "glasses": false
+   },
+   "excited": {
+    "glasses": false
+   }
+  }
+ },
+ "pony": {
+  "img": "ponytail",
+  "anchor": [
+   205,
+   118
+  ],
+  "headPos": [
+   78,
+   44
+  ],
+  "front": false
+ },
+ "arms": {
+  "L": {
+   "img": "arm-L",
+   "root": [
+    75.0,
+    27
+   ],
+   "elbow": [
+    75.0,
+    190
+   ],
+   "wrist": [
+    75.0,
+    330
+   ],
+   "bend": 46,
+   "cx": 75.0,
+   "joint": {
+    "r": 23.0,
+    "fill": "rgb(248,171,50)",
+    "stroke": "rgb(140,76,28)",
+    "lw": 3.4
+   },
+   "hand": {
+    "img": "hand-relaxed-L",
+    "topRow": 344,
+    "anchor": [
+     38.0,
+     6
+    ]
+   }
+  },
+  "R": {
+   "img": "arm-R",
+   "root": [
+    75.0,
+    24
+   ],
+   "elbow": [
+    75.0,
+    187
+   ],
+   "wrist": [
+    75.0,
+    327
+   ],
+   "bend": 46,
+   "cx": 75.0,
+   "joint": {
+    "r": 23.0,
+    "fill": "rgb(248,169,50)",
+    "stroke": "rgb(118,54,16)",
+    "lw": 3.4
+   },
+   "hand": {
+    "img": "hand-relaxed-R",
+    "topRow": 341,
+    "anchor": [
+     59.0,
+     6
+    ]
+   }
+  }
+ },
+ "legs": {
+  "L": {
+   "img": "leg-L",
+   "root": [
+    65.0,
+    22
+   ],
+   "knee": [
+    65.0,
+    199
+   ],
+   "ankle": [
+    65.0,
+    416
+   ],
+   "bend": 40,
+   "cx": 65.0,
+   "joint": {
+    "r": 26.5,
+    "fill": "rgb(250,171,51)",
+    "stroke": "rgb(124,59,20)",
+    "lw": 3.4
+   }
+  },
+  "R": {
+   "img": "leg-R",
+   "root": [
+    65.0,
+    22
+   ],
+   "knee": [
+    65.0,
+    196
+   ],
+   "ankle": [
+    65.0,
+    418
+   ],
+   "bend": 40,
+   "cx": 65.0,
+   "joint": {
+    "r": 26.5,
+    "fill": "rgb(249,169,50)",
+    "stroke": "rgb(150,79,25)",
+    "lw": 3.4
+   }
+  }
+ },
+ "shoulders": {
+  "L": [
+   425.5,
+   638
+  ],
+  "R": [
+   574.5,
+   638
+  ]
+ },
+ "hips": {
+  "L": [
+   459.5,
+   800
+  ],
+  "R": [
+   540.5,
+   800
+  ]
+ },
+ "shoes": {
+  "L": {
+   "img": "shoe-1",
+   "anchor": [
+    132,
+    35
+   ]
+  },
+  "R": {
+   "img": "shoe-4",
+   "anchor": [
+    50,
+    35
+   ]
+  }
+ },
+ "hands": {
+  "open": {
+   "img": "hand-open",
+   "scale": 0.6
+  },
+  "point": {
+   "img": "hand-point",
+   "scale": 0.6
+  },
+  "thumb": {
+   "img": "hand-thumb",
+   "scale": 0.6
+  },
+  "peace": {
+   "img": "hand-peace",
+   "scale": 0.6
+  },
+  "fist": {
+   "img": "hand-fist",
+   "scale": 0.6
+  },
+  "rock": {
+   "img": "hand-rock",
+   "scale": 0.6
+  },
+  "snap": {
+   "img": "hand-snap",
+   "scale": 0.6
+  },
+  "dpoint": {
+   "img": "hand-dpoint",
+   "scale": 0.6
+  }
+ },
+ "gestureNames": [
+  "relaxed",
+  "open",
+  "fist",
+  "point",
+  "thumb",
+  "peace",
+  "rock",
+  "snap",
+  "dpoint"
+ ],
+ "heightRef": 997
+}

@@ -1,0 +1,12 @@
+import { idle, synth, blendPose, pack, unpack, poseAt } from "../src/pose.js";
+let fails = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fails++; };
+const a = synth(1, 1), b = idle(0, 0);
+const p0 = blendPose(a, b, 0), p1 = blendPose(a, b, 1), ph = blendPose(a, b, .5);
+ok(Math.abs(p0[15].x - a[15].x) < 1e-9 && Math.abs(p1[15].x - b[15].x) < 1e-9, "blendPose: k=0 is the first pose, k=1 the second");
+ok(Math.abs(ph[15].y - (a[15].y + b[15].y) / 2) < 1e-9, "blendPose: halfway is the mean");
+ok(p1[102].x === -1 && p1[102].y === -1, "blendPose: gesture ids switch, never blend (-1 = unknown at the end)");
+const mk = n => ({ aspect: .5625, times: Array.from({ length: n }, (_, i) => i * 50), frames: Array.from({ length: n }, (_, i) => pack(synth(i * .05, 1))) });
+const tr = mk(100), L = poseAt(tr, 1.0), ref = unpack(tr.frames[20]);
+ok(Math.abs(L[15].x - ref[15].x) < 1e-5, "poseAt returns the recorded frame at its time (trim preview uses this)");
+ok(Number.isFinite(poseAt(tr, 99)[15].x), "poseAt clamps past the end");
+if (fails) { console.log(fails + " FAILED"); process.exit(1); } console.log("all trim tests passed");

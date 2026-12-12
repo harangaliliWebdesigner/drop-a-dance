@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset="utf-8"><title>rig test</title><body style="margin:0;background:#888"><div id="g" style="display:grid;grid-template-columns:repeat(4,max-content);gap:6px;padding:6px"></div>
+<script type="module">
+import { loadCard, renderCard } from "./src/card.js"; import { loadRig } from "./src/rig.js"; import { synth } from "./src/pose.js";
+const ids=(new URLSearchParams(location.search).get("ids")||"ballerina,disco,hiphop,clubber,grunge,glamrock,pop80,reggae").split(",");
+const P=(o)=>{const L={};for(const [k,v] of Object.entries(o))L[k]={x:v[0],y:v[1]};return L};
+const base={0:[.5,.2],7:[.53,.2],8:[.47,.2],11:[.59,.32],12:[.41,.32],23:[.55,.58],24:[.45,.58],25:[.57,.73],26:[.43,.73],27:[.58,.88],28:[.42,.88]};
+const poses={up:P({...base,13:[.68,.22],14:[.32,.22],15:[.72,.1],16:[.28,.1]}),wide:P({...base,13:[.7,.34],14:[.3,.34],15:[.82,.34],16:[.18,.34],25:[.64,.72],26:[.36,.72],27:[.7,.88],28:[.3,.88]}),kick:P({...base,13:[.66,.45],14:[.36,.28],15:[.7,.55],16:[.3,.14],26:[.5,.7],28:[.62,.72],11:[.6,.32],12:[.42,.32]}),idle:synth(0.4,1)};
+const CW=+(new URLSearchParams(location.search).get("w")||200), MODE=new URLSearchParams(location.search).get("mode")||"";
+const norm={ref:{x:.28125,y:.58},torso:.26};
+for(const id of ids){const [{card,img},rig]=await Promise.all([loadCard(id),loadRig(`assets/characters/${id}/`)]);
+ for(const k of ["up","wide","kick","idle"]){const cv=document.createElement("canvas");cv.width=CW;cv.height=CW*1.5;document.getElementById("g").append(cv);const ctx=cv.getContext("2d");ctx.setTransform(CW/1080,0,0,CW/1080,0,0);renderCard(ctx,{card,img,rig,headline:"",message:"",brand:false,mode:MODE},0.5,poses[k],.5625,norm);}}
+document.title="done";
+</script>

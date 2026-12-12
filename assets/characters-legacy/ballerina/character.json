@@ -1,0 +1,451 @@
+{
+ "id": "ballerina",
+ "name": "Classical Ballerina",
+ "type": "puppet",
+ "version": 3,
+ "armsFront": true,
+ "flex": {
+  "move": 1.4,
+  "lean": 1.25,
+  "reach": 0.62,
+  "kmin": 0.8,
+  "kmax": 1.9,
+  "armAmp": 1.3,
+  "armBend": 1.25,
+  "legAmp": 1.7,
+  "legBend": 1.3,
+  "legReach": 0.8,
+  "skirtGain": 0.0016,
+  "headAmp": 1.35
+ },
+ "canvas": {
+  "width": 1000,
+  "height": 1500
+ },
+ "centerX": 500,
+ "images": {
+  "head": [
+   252,
+   327
+  ],
+  "feat-happy": [
+   252,
+   327
+  ],
+  "feat-laugh": [
+   252,
+   327
+  ],
+  "feat-wink": [
+   252,
+   327
+  ],
+  "feat-excited": [
+   252,
+   327
+  ],
+  "feat-left": [
+   252,
+   327
+  ],
+  "feat-right": [
+   252,
+   327
+  ],
+  "feat-smug": [
+   252,
+   327
+  ],
+  "feat-neutral": [
+   252,
+   327
+  ],
+  "feat-blink": [
+   252,
+   327
+  ],
+  "body": [
+   398,
+   334
+  ],
+  "shoe-L": [
+   146,
+   190
+  ],
+  "shoe-R": [
+   146,
+   190
+  ],
+  "arm-L": [
+   54,
+   248
+  ],
+  "arm-R": [
+   54,
+   248
+  ],
+  "leg-L": [
+   63,
+   280
+  ],
+  "leg-R": [
+   63,
+   280
+  ],
+  "hand-relaxed-L": [
+   80,
+   136
+  ],
+  "hand-relaxed-R": [
+   80,
+   136
+  ],
+  "hand-open": [
+   112,
+   145
+  ],
+  "hand-fist": [
+   80,
+   110
+  ],
+  "hand-point": [
+   75,
+   145
+  ],
+  "hand-thumb": [
+   113,
+   104
+  ],
+  "hand-peace": [
+   72,
+   145
+  ],
+  "hand-rock": [
+   83,
+   145
+  ],
+  "hand-snap": [
+   76,
+   145
+  ],
+  "hand-dpoint": [
+   100,
+   163
+  ]
+ },
+ "hipMid": [
+  500,
+  800
+ ],
+ "body": {
+  "img": "body",
+  "pos": [
+   300.0,
+   520.0
+  ],
+  "anchors": {
+   "neck": [
+    206.0,
+    27.5
+   ],
+   "shoulderL": [
+    120.0,
+    75.0
+   ],
+   "shoulderR": [
+    280.0,
+    75.0
+   ],
+   "hipL": [
+    165.0,
+    280.0
+   ],
+   "hipR": [
+    235.0,
+    280.0
+   ],
+   "hip": [
+    200.0,
+    280.0
+   ]
+  }
+ },
+ "head": {
+  "img": "head",
+  "pos": [
+   383.86,
+   237.5
+  ],
+  "anchor": [
+   122.14,
+   310.0
+  ],
+  "faceCenter": [
+   125.86,
+   186.0
+  ],
+  "features": {
+   "happy": "feat-happy",
+   "laugh": "feat-laugh",
+   "wink": "feat-wink",
+   "excited": "feat-excited",
+   "left": "feat-left",
+   "right": "feat-right",
+   "blink": "feat-blink",
+   "smug": "feat-smug"
+  },
+  "faces": {
+   "happy": {
+    "glasses": false
+   },
+   "laugh": {
+    "glasses": false
+   },
+   "wink": {
+    "glasses": false
+   },
+   "excited": {
+    "glasses": false
+   },
+   "left": {
+    "glasses": false
+   },
+   "right": {
+    "glasses": false
+   },
+   "blink": {
+    "glasses": false
+   },
+   "smug": {
+    "glasses": false
+   }
+  }
+ },
+ "arms": {
+  "L": {
+   "img": "arm-L",
+   "root": [
+    27.0,
+    22
+   ],
+   "elbow": [
+    27.0,
+    127
+   ],
+   "wrist": [
+    27.0,
+    232
+   ],
+   "bend": 44,
+   "cx": 27.0,
+   "joint": {
+    "r": 16,
+    "fill": "rgb(251,166,184)",
+    "stroke": "rgb(74,26,44)",
+    "lw": 3.6
+   },
+   "hand": {
+    "img": "hand-relaxed-L",
+    "topRow": 224,
+    "anchor": [
+     47.72727272727273,
+     6
+    ]
+   }
+  },
+  "R": {
+   "img": "arm-R",
+   "root": [
+    27.0,
+    22
+   ],
+   "elbow": [
+    27.0,
+    127
+   ],
+   "wrist": [
+    27.0,
+    232
+   ],
+   "bend": 44,
+   "cx": 27.0,
+   "joint": {
+    "r": 16,
+    "fill": "rgb(251,166,184)",
+    "stroke": "rgb(74,26,44)",
+    "lw": 3.6
+   },
+   "hand": {
+    "img": "hand-relaxed-R",
+    "topRow": 224,
+    "anchor": [
+     32.27272727272727,
+     6
+    ]
+   }
+  }
+ },
+ "legs": {
+  "L": {
+   "img": "leg-L",
+   "root": [
+    31.5,
+    10
+   ],
+   "knee": [
+    31.5,
+    135
+   ],
+   "ankle": [
+    31.5,
+    260
+   ],
+   "bend": 40,
+   "cx": 31.5,
+   "joint": {
+    "r": 27.5,
+    "fill": "rgb(254,213,227)",
+    "stroke": "rgb(74,26,44)",
+    "lw": 3.6
+   }
+  },
+  "R": {
+   "img": "leg-R",
+   "root": [
+    31.5,
+    10
+   ],
+   "knee": [
+    31.5,
+    135
+   ],
+   "ankle": [
+    31.5,
+    260
+   ],
+   "bend": 40,
+   "cx": 31.5,
+   "joint": {
+    "r": 27.5,
+    "fill": "rgb(254,213,227)",
+    "stroke": "rgb(74,26,44)",
+    "lw": 3.6
+   }
+  }
+ },
+ "shoulders": {
+  "L": [
+   420.0,
+   595.0
+  ],
+  "R": [
+   580.0,
+   595.0
+  ]
+ },
+ "hips": {
+  "L": [
+   465.0,
+   800.0
+  ],
+  "R": [
+   535.0,
+   800.0
+  ]
+ },
+ "shoes": {
+  "L": {
+   "img": "shoe-L",
+   "anchor": [
+    106.75,
+    20.0
+   ]
+  },
+  "R": {
+   "img": "shoe-R",
+   "anchor": [
+    38.75,
+    20.0
+   ]
+  }
+ },
+ "hands": {
+  "open": {
+   "img": "hand-open",
+   "scale": 1,
+   "anchor": [
+    52.606761565836294,
+    139
+   ]
+  },
+  "fist": {
+   "img": "hand-fist",
+   "scale": 1,
+   "anchor": [
+    37.77391304347826,
+    104
+   ]
+  },
+  "point": {
+   "img": "hand-point",
+   "scale": 1,
+   "anchor": [
+    37.09442060085837,
+    139
+   ]
+  },
+  "thumb": {
+   "img": "hand-thumb",
+   "scale": 1,
+   "anchor": [
+    34.021043000914915,
+    98
+   ]
+  },
+  "peace": {
+   "img": "hand-peace",
+   "scale": 1,
+   "anchor": [
+    36.486830926083265,
+    139
+   ]
+  },
+  "rock": {
+   "img": "hand-rock",
+   "scale": 1,
+   "anchor": [
+    44.15567282321899,
+    139
+   ]
+  },
+  "snap": {
+   "img": "hand-snap",
+   "scale": 1,
+   "anchor": [
+    44.68476357267951,
+    139
+   ]
+  },
+  "dpoint": {
+   "img": "hand-dpoint",
+   "scale": 1,
+   "anchor": [
+    23.838526912181305,
+    157
+   ]
+  }
+ },
+ "gestureNames": [
+  "relaxed",
+  "open",
+  "fist",
+  "point",
+  "thumb",
+  "peace",
+  "rock",
+  "snap",
+  "dpoint"
+ ],
+ "groundY": 1220,
+ "heightRef": 992
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset="utf-8"><title>vector test</title><body style="margin:0;background:#cfd8e3;color:#222;font:12px sans-serif"><div id="g" style="display:flex;flex-wrap:wrap;gap:6px;padding:6px"></div>
+<script type="module">
+import { loadRig, drawRig } from "./src/rig.js"; import { idle, synth } from "./src/pose.js";
+const Q=new URLSearchParams(location.search), ids=(Q.get("id")||"ballerina").split(","), CW=+(Q.get("w")||300), set=Q.get("set")||"poses";
+const norm={ref:{x:.28125,y:.58},torso:.26}, A=.5625;
+const P=o=>{const L={};for(const [k,v] of Object.entries(o))L[k]={x:v[0],y:v[1]};return L};
+const base={0:[.5,.2],7:[.53,.2],8:[.47,.2],11:[.59,.32],12:[.41,.32],13:[.62,.44],14:[.38,.44],15:[.64,.56],16:[.36,.56],23:[.55,.58],24:[.45,.58],25:[.56,.814],26:[.44,.814],27:[.57,1.048],28:[.43,1.048]};
+const mod=(o)=>P({...base,...o});
+const poses={
+ idle:{n:"idle",L:()=>idle(0,0)},
+ up:{n:"arms up",L:()=>mod({13:[.68,.22],14:[.32,.22],15:[.7,.08],16:[.3,.08]}),aux:{102:[1,1]}},
+ out:{n:"arms out + point",L:()=>mod({13:[.74,.32],14:[.26,.32],15:[.92,.3],16:[.08,.3]}),aux:{102:[3,5]}},
+ kick:{n:"leg lift",L:()=>mod({13:[.7,.4],14:[.3,.5],15:[.78,.3],16:[.3,.6],26:[.34,.75],28:[.22,.72],25:[.58,.814],27:[.58,1.048]}),aux:{102:[8,2]}},
+ lean:{n:"lean R",L:()=>mod({0:[.58,.2],7:[.6,.21],8:[.55,.19],11:[.66,.33],12:[.49,.31],13:[.74,.4],14:[.4,.4],15:[.8,.3],16:[.3,.5],23:[.58,.59],24:[.47,.57]}),aux:{101:[.2,0]}},
+ turn:{n:"turn + yaw",L:()=>mod({}),aux:{101:[.7,0],100:[.7,.2],103:[.6,.8]}},
+ dance:{n:"synth",L:()=>synth(.4,1)},
+ dance2:{n:"synth2",L:()=>synth(1.1,1)},
+ crouch:{n:"crouch",L:()=>mod({0:[.5,.32],7:[.53,.32],8:[.47,.32],11:[.59,.44],12:[.41,.44],13:[.66,.55],14:[.34,.55],15:[.66,.65],16:[.34,.65],23:[.57,.66],24:[.43,.66],25:[.66,.86],26:[.34,.86],27:[.6,1.0],28:[.4,1.0]})},
+};
+for(let g=0;g<9;g++) poses['g'+g]={n:'gesture '+g,L:()=>mod({13:[.68,.28],14:[.32,.28],15:[.72,.12],16:[.28,.12]}),aux:{102:[g,g]}};
+const names=(Q.get("poses")||"idle,up,out,kick,lean,turn,dance,crouch").split(",");
+for(const id of ids){ const rig=await loadRig(`assets/characters/${id}/`);
+ for(const nm of names){ const c=poses[nm]; const wrap=document.createElement("div"); wrap.innerHTML=`<div>${id} · ${c.n}</div>`; const cv=document.createElement("canvas"); cv.width=CW; cv.height=CW*1.4; wrap.append(cv); document.getElementById("g").append(wrap);
+  const ctx=cv.getContext("2d"); ctx.fillStyle="#e9eef5"; ctx.fillRect(0,0,cv.width,cv.height); const sc=CW/1000*(+(Q.get("z")||.88)); ctx.setTransform(sc,0,0,sc,CW*.5,CW*1.4*.95); ctx.translate(-rig.cfg.centerX,-rig.cfg.groundY);
+  const L=c.L(); for(const [k,v] of Object.entries(c.aux||{})) L[k]={x:v[0],y:v[1]};
+  rig._dyn=null; for(let f=0;f<=(Q.get("warm")?+Q.get("warm"):12);f++){ ctx.save(); if(f<(Q.get("warm")?+Q.get("warm"):12)){ctx.globalAlpha=0;} const tt=f/30; drawRig(ctx,rig,L,A,norm,tt); ctx.restore(); }
+ }}
+document.title="done";
+</script>

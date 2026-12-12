@@ -1,0 +1,304 @@
+{
+ "_note": "Tracks with a 'file' are real recordings supplied by the team (assets/music/, loudness-normalised MP3). Tracks without one are procedurally generated placeholders (original, no samples). To add music to a character: put an MP3 in assets/music/ and add {\"file\":\"assets/music/<name>.mp3\"} under that character's music key.",
+ "ballerina": {
+  "file": "assets/music/ballerina.mp3",
+  "level": 1.0
+ },
+ "clubber": {
+  "file": "assets/music/clubber.mp3",
+  "level": 1.0
+ },
+ "grunge": {
+  "file": "assets/music/grunge.mp3",
+  "level": 1.0
+ },
+ "hiphop": {
+  "file": "assets/music/hiphop.mp3",
+  "level": 1.0
+ },
+ "pop80": {
+  "file": "assets/music/pop80.mp3",
+  "level": 1.0
+ },
+ "disco": {
+  "bpm": 116,
+  "bpb": 4,
+  "steps": 16,
+  "swing": 0,
+  "prog": [
+   [
+    57,
+    60,
+    64,
+    67
+   ],
+   [
+    50,
+    54,
+    57,
+    60
+   ],
+   [
+    55,
+    59,
+    62,
+    66
+   ],
+   [
+    48,
+    52,
+    55,
+    59
+   ]
+  ],
+  "drums": {
+   "k": "x...x...x...x...",
+   "s": "....x.......x...",
+   "c": "....x.......x...",
+   "h": "xxxxxxxxxxxxxxxx",
+   "o": "..x...x...x...x."
+  },
+  "bass": {
+   "wave": "triangle",
+   "gain": 0.5,
+   "oct": -2,
+   "cutoff": 1000,
+   "pat": "x.xxx.xxx.xxx.xx",
+   "walk": [
+    0,
+    12,
+    0,
+    12,
+    0,
+    12,
+    0,
+    7,
+    0,
+    12,
+    0,
+    12,
+    0,
+    12,
+    7,
+    12
+   ]
+  },
+  "chord": {
+   "wave": "square",
+   "gain": 0.07,
+   "cutoff": 3000,
+   "det": 0,
+   "dur": 1,
+   "pat": "x..x.x..x..x.x.."
+  },
+  "pad": {
+   "wave": "sawtooth",
+   "gain": 0.05,
+   "cutoff": 1800,
+   "attack": 0.25
+  },
+  "level": 0.7
+ },
+ "glamrock": {
+  "bpm": 112,
+  "bpb": 4,
+  "steps": 16,
+  "swing": 0,
+  "prog": [
+   [
+    52,
+    59,
+    64
+   ],
+   [
+    57,
+    64,
+    69
+   ],
+   [
+    50,
+    57,
+    62
+   ],
+   [
+    57,
+    64,
+    69
+   ]
+  ],
+  "drums": {
+   "k": "x.x...x.x.x...x.",
+   "s": "....x.......x...",
+   "c": "....x.......x...",
+   "h": "x.x.x.x.x.x.x.x.",
+   "o": "......x.......x."
+  },
+  "bass": {
+   "wave": "sawtooth",
+   "gain": 0.3,
+   "oct": -2,
+   "cutoff": 600,
+   "pat": "x.x.x.x.x.x.x.x."
+  },
+  "chord": {
+   "wave": "sawtooth",
+   "gain": 0.13,
+   "cutoff": 2600,
+   "det": 6,
+   "dur": 2,
+   "dist": 1,
+   "pat": "x.x.x.x.x.x.x.x."
+  },
+  "riff": {
+   "wave": "sawtooth",
+   "gain": 0.09,
+   "cutoff": 3000,
+   "dist": 1,
+   "oct": 1,
+   "notes": [
+    [
+     0,
+     12,
+     2
+    ],
+    [
+     2,
+     15,
+     1
+    ],
+    [
+     4,
+     12,
+     2
+    ],
+    [
+     6,
+     10,
+     2
+    ],
+    [
+     8,
+     12,
+     2
+    ],
+    [
+     10,
+     15,
+     1
+    ],
+    [
+     12,
+     17,
+     2
+    ],
+    [
+     14,
+     15,
+     1
+    ]
+   ]
+  },
+  "level": 0.17
+ },
+ "reggae": {
+  "bpm": 76,
+  "bpb": 4,
+  "steps": 16,
+  "swing": 0,
+  "prog": [
+   [
+    57,
+    60,
+    64
+   ],
+   [
+    62,
+    65,
+    69
+   ],
+   [
+    55,
+    59,
+    62
+   ],
+   [
+    60,
+    64,
+    67
+   ]
+  ],
+  "drums": {
+   "k": "........x.......",
+   "s": "........x.......",
+   "h": "x.x.x.x.x.x.x.x.",
+   "g": "......x.......x."
+  },
+  "bass": {
+   "wave": "sine",
+   "gain": 0.55,
+   "oct": -2,
+   "cutoff": 600,
+   "pat": "x.....x...x.....",
+   "walk": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "chord": {
+   "wave": "square",
+   "gain": 0.1,
+   "cutoff": 1800,
+   "det": 0,
+   "dur": 1,
+   "pat": "..x...x...x...x."
+  },
+  "riff": {
+   "wave": "triangle",
+   "gain": 0.08,
+   "cutoff": 2200,
+   "oct": 1,
+   "notes": [
+    [
+     2,
+     12,
+     1
+    ],
+    [
+     6,
+     12,
+     1
+    ],
+    [
+     10,
+     12,
+     1
+    ],
+    [
+     14,
+     12,
+     1
+    ],
+    [
+     0,
+     7,
+     1
+    ]
+   ]
+  },
+  "level": 0.7
+ }
+}

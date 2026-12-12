@@ -1,0 +1,112 @@
+{
+ "id": "hiphop",
+ "character": "hiphop",
+ "name": "Hip Hop",
+ "size": {
+  "width": 1080,
+  "height": 1620
+ },
+ "duration": 6,
+ "fps": 30,
+ "fonts": [
+  "Heebo",
+  "Rubik"
+ ],
+ "layers": {
+  "background": "background.svg",
+  "decor": [
+   {
+    "file": "decor-0-arcs.svg",
+    "x": 1111,
+    "y": 418,
+    "width": 78,
+    "z": "front",
+    "anim": {
+     "type": "pulse",
+     "amplitude": 0.1,
+     "speed": 1.0
+    }
+   },
+   {
+    "file": "decor-1-arcs.svg",
+    "x": 1124,
+    "y": 807,
+    "width": 73,
+    "z": "front",
+    "anim": {
+     "type": "pulse",
+     "amplitude": 0.1,
+     "speed": 1.2
+    }
+   }
+  ]
+ },
+ "characterPlacement": {
+  "x": 540,
+  "y": 1330,
+  "height": 1000
+ },
+ "studioPlacement": {
+  "x": 540,
+  "y": 1520,
+  "height": 1220
+ },
+ "cam": {
+  "x": 808,
+  "y": 1005,
+  "width": 236,
+  "height": 315,
+  "radius": 26
+ },
+ "text": {
+  "headline": {
+   "box": {
+    "x": 40,
+    "y": 70,
+    "width": 1000,
+    "height": 260
+   },
+   "maxLines": 2,
+   "font": {
+    "family": "Rubik",
+    "weight": 800
+   },
+   "size": 170,
+   "color": "#FFF8E6",
+   "align": "center",
+   "rotate": 0,
+   "stroke": "#11163A",
+   "strokeWidth": 17,
+   "presetEn": "Happy Birthday!",
+   "presetHe": "יום שמח!"
+  },
+  "message": {
+   "box": {
+    "x": 70,
+    "y": 1330,
+    "width": 940,
+    "height": 170
+   },
+   "maxLines": 2,
+   "font": {
+    "family": "Heebo",
+    "weight": 800
+   },
+   "size": 70,
+   "color": "#FFF8E6",
+   "align": "center",
+   "presetEn": "A strong day full of style and beat!",
+   "presetHe": "יום חזק מלא בסטייל וביט!"
+  }
+ },
+ "brand": {
+  "y": 1560,
+  "size": 30,
+  "color": "#FFF8E6",
+  "opacity": 0.92
+ },
+ "defaults": {
+  "headline": "יום שמח!",
+  "message": "יום חזק מלא בסטייל וביט!"
+ }
+}
