@@ -1,6 +1,6 @@
 {
  "brand": "Drop-a-Dance",
- "publicUrl": "",
+ "publicUrl": "https://drop-a-dance.vercel.app/",
  "colors": {
   "pink": "#FD2B8E",
   "plum": "#3C0F2B",
@@ -83,7 +83,8 @@
   "home.cta": "Let’s Dance!",
   "chars.title": "Pick your world",
   "chars.row.flat": "Editorial wide-leg",
-  "chars.row.gouache": "Gouache · more looks",
+  "chars.row.gouache": "Gouache",
+  "chars.more": "More styles",
   "chars.dance": "Dance as",
   "chars.locked": "Unlock with Drop-a-Dance Plus",
   "chars.preview": "Hear it",
@@ -172,7 +173,7 @@
    "everyMs": 110
   }
  },
- "_publicUrl": "Set publicUrl to the live site address (for example https://drop-a-dance.com) once it is online. Until then the brand name in the card sentence is not a working link, and the share text carries no URL.",
+ "_publicUrl": "The live site address. The share message is \"I sent you my moves with Drop-a-Dance\" followed by this link (a video cannot hold a clickable link, so the link travels in the message text); the brand name in the card preview links here too.",
  "card": {
   "line": "I sent you my moves with",
   "name": "Drop-a-Dance"

@@ -26,3 +26,7 @@
 - 7a was read from the sheet's code. The sheet moves the legs with a sway that trails behind the step; the app's legs follow the tracked body instead, so the trailing effect is only partly there. The scarf, the long hair and the dreadlocks swing with the head.
 - The printed patterns are fixed to the character's space, so they slide a little across the body as it moves (same as in the sheet).
 - Cards keep the app's own colourful backgrounds; the sheet's pastel 7a backgrounds were not applied.
+
+## v6.4
+- Plain-text share messages cannot hide a link behind a word; the URL itself is shown and becomes clickable in most chat apps.
+- Not tested on real phones: vertical page snapping with the horizontal carousel inside (verified in desktop Chromium with wheel scrolling and a 390x844 viewport).

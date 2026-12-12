@@ -83,3 +83,8 @@ The eight characters in the top row (same ids as before, so music, cards and pla
 - Generator: `python3 tools/vector/chars7a.py [id…]` rewrites `assets/characters/<id>/character.json`. The previous 5b files are kept in `assets/characters-alt/5b/` (copy one back over `assets/characters/<id>/` to restore it; `tools/vector/chars5b.py` still regenerates them).
 - Engine (`src/vector.js`, all opt-in): printed fills (`"pat:stripes|dots|check:<base>:<ink>"` anywhere a fill colour is allowed in the torso, arms and legs), `hand.disc.thumb/lines`, `face.noEyes/sx`, flat-shoe options (`shaft`, `footW`, `plain`), and `cfg.edLines` (trouser seam + pocket).
 - The gouache row below is unchanged (it is still the 6b series, built on the 5b palette).
+
+## v6.4 — full-screen style pages, share message with link
+
+- Pick screen: every style series (the `series` field in `config/characters.json`) is one full-screen page. Swipe sideways for characters, scroll down ("More styles") for the next series. Pages are built from the data, so a new series needs only characters with a new `series` value and a label `chars.row.<series>` in `config/theme.json`.
+- Share: the message is `share.text` + `publicUrl` (`config/theme.json`), e.g. "I sent you my moves with Drop-a-Dance https://drop-a-dance.vercel.app/". A hyperlinked word is not possible in plain share text; chat apps turn the URL into a link. If the browser can't share files, the video is downloaded and the message is copied to the clipboard.

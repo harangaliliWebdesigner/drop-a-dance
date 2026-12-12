@@ -10,4 +10,5 @@ const norm={ref:{x:.28125,y:.58},torso:.26};
 for(const id of ids){const [{card,img},rig]=await Promise.all([loadCard(id),loadRig(`assets/characters/${id}/`)]);
  for(const k of ["up","wide","kick","idle"]){const cv=document.createElement("canvas");cv.width=CW;cv.height=CW*1.5;document.getElementById("g").append(cv);const ctx=cv.getContext("2d");ctx.setTransform(CW/1080,0,0,CW/1080,0,0);renderCard(ctx,{card,img,rig,headline:"",message:"",brand:false,mode:MODE},0.5,poses[k],.5625,norm);}}
 document.title="done";
-</script>
+</script> 
+<!---->

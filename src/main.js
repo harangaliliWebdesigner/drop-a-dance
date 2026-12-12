@@ -53,24 +53,31 @@ $("bGo").onclick = () => { trackEvent("lets_dance_clicked"); show("chars"); };
 /* ---------- character carousel ---------- */
 let hearing = false;
 function setHear(on) { hearing = on; $("bHear").querySelector("svg use").setAttribute("href", on ? "#i-pause" : "#i-music"); $("cMusic").textContent = (on ? STR["chars.stop"] + " · " : STR["chars.preview"] + " · ") + (ST.char ? ST.char.musicLabel : ""); }
-let fcount = 0; const rowOf = ch => ch.series === "gouache" ? 1 : 0, rowSel = [0, 0], rowIdx = [[], []]; // two carousels: row 0 = editorial flat, row 1 = gouache (6b)
+let fcount = 0, pageNow = 0; const ROWS = [], rowSel = [], rowIdx = [], cars = []; // one full-screen page per style series (chars.json "series"); swipe sideways for characters, scroll down for more styles
+const rowOf = ch => ROWS.indexOf(ch.series || "flat");
+function setPage(r, byUser) {
+  pageNow = r; const dots = $("pgDots").children; for (let i = 0; i < dots.length; i++) dots[i].classList.toggle("on", i === r); $("bMore").classList.toggle("off", r >= ROWS.length - 1);
+  if (byUser && slides.length && rowOf(chars[selIdx]) !== r) pick(rowSel[r] ?? rowIdx[r][0]);
+}
 async function enterChars() {
-  const cars = [$("car"), $("car2")]; if (!slides.length) {
-    chars.forEach((ch, i) => { const r = rowOf(ch), b = document.createElement("button"), cv = document.createElement("canvas"); cv.width = 360; cv.height = 540; b.className = "slide"; b.setAttribute("aria-label", ch.name + (r ? " (gouache)" : "")); b.append(cv);
+  const pages = $("pages"); if (!slides.length) {
+    for (const ch of chars) { const k = ch.series || "flat"; if (!ROWS.includes(k)) ROWS.push(k); }
+    ROWS.forEach((k, r) => { const pg = document.createElement("div"), lb = document.createElement("div"), car = document.createElement("div"), dot = document.createElement("i"); pg.className = "page"; lb.className = "rowlbl"; lb.textContent = STR["chars.row." + k] || k; car.className = "car"; pg.append(lb, car); pages.append(pg); $("pgDots").append(dot); cars[r] = car; rowIdx[r] = []; });
+    chars.forEach((ch, i) => { const r = rowOf(ch), b = document.createElement("button"), cv = document.createElement("canvas"); cv.width = 360; cv.height = 540; b.className = "slide"; b.setAttribute("aria-label", ch.name); b.append(cv);
       if (ch.premium) { const bd = document.createElement("span"); bd.className = "badge"; bd.innerHTML = '<svg><use href="#i-lock"/></svg>PLUS'; b.append(bd); }
       b.onclick = () => { if (selIdx !== i) { pick(i, true); } else if (locked(ch)) openSheet(ch, "character"); }; cars[r].append(b); slides.push({ b, cv, ch, S: null, row: r }); rowIdx[r].push(i); });
-    cars.forEach((car, r) => { let tm; car.addEventListener("scroll", () => { clearTimeout(tm); tm = setTimeout(() => { const mid = car.scrollLeft + car.clientWidth / 2; let bi = rowIdx[r][0], bd = 1e9; for (const i of rowIdx[r]) { const s = slides[i], d = Math.abs(s.b.offsetLeft + s.b.offsetWidth / 2 - mid); if (d < bd) { bd = d; bi = i; } } if (bi !== selIdx) pick(bi); else rowSel[r] = bi; }, 60); });
-    });
+    cars.forEach((car, r) => { rowSel[r] = rowIdx[r][0]; let tm; car.addEventListener("scroll", () => { clearTimeout(tm); tm = setTimeout(() => { const mid = car.scrollLeft + car.clientWidth / 2; let bi = rowIdx[r][0], bd = 1e9; for (const i of rowIdx[r]) { const s = slides[i], d = Math.abs(s.b.offsetLeft + s.b.offsetWidth / 2 - mid); if (d < bd) { bd = d; bi = i; } } if (bi !== selIdx) pick(bi); else rowSel[r] = bi; }, 60); }); });
+    let ptm; pages.addEventListener("scroll", () => { clearTimeout(ptm); ptm = setTimeout(() => setPage(Math.round(pages.scrollTop / Math.max(1, pages.clientHeight)), true), 90); });
+    $("bMore").onclick = () => pages.scrollTo({ top: (pageNow + 1) * pages.clientHeight, behavior: RM ? "auto" : "smooth" });
+    $("pgDots").hidden = $("bMore").hidden = ROWS.length < 2;
   }
-  txt("cTitle", "chars.title"); txt("cLbl1", "chars.row.flat"); txt("cLbl2", "chars.row.gouache"); $("cLbl2").hidden = $("car2").hidden = !rowIdx[1].length;
-  rowSel[0] = rowIdx[0][0]; rowSel[1] = rowIdx[1][0]; pick(Math.max(0, chars.indexOf(ST.char)), true);
-  slides.forEach(s => { s.b.classList.toggle("sel", s.ch === ST.char); });
+  txt("cTitle", "chars.title"); txt("cMore", "chars.more"); pick(Math.max(0, chars.indexOf(ST.char)), "instant");
 }
 async function pick(i, scroll) {
-  selIdx = i; const ch = chars[i], r = rowOf(ch); rowSel[r] = i; ST.char = ch; ST.cardId = ch.card; palette(ch);
-  slides.forEach((s, j) => s.b.classList.toggle("sel", j === i)); if (scroll) slides[i].b.scrollIntoView({ inline: "center", block: "nearest", behavior: RM ? "auto" : "smooth" });
+  selIdx = i; const ch = chars[i], r = rowOf(ch); rowSel[r] = i; ST.char = ch; ST.cardId = ch.card; palette(ch); setPage(r, false);
+  slides.forEach((s, j) => s.b.classList.toggle("sel", j === i)); if (scroll) slides[i].b.scrollIntoView({ inline: "center", block: "nearest", behavior: RM || scroll === "instant" ? "auto" : "smooth" });
   $("cName").textContent = ch.name; $("cTag").textContent = ch.tagline; $("bPick").textContent = locked(ch) ? STR["chars.locked"] : `${STR["chars.dance"]} ${ch.name}`; setHear(hearing); player.preload(ch.music); if (hearing) player.play(ch.music);
-  trackEvent("character_selected", { id: ch.id }); for (const k of [0, 1]) { const c = rowSel[k], pos = rowIdx[k].indexOf(c); for (const j of [rowIdx[k][pos - 1], c, rowIdx[k][pos + 1]]) if (slides[j] && !slides[j].S) mkScene(slides[j].ch.card, slides[j].ch, { brand: false, mode: "studio" }).then(S => { slides[j].S = S; draw(slides[j].cv, S, 0, demoPose(0, j * .7)); }); }
+  trackEvent("character_selected", { id: ch.id }); for (let k = 0; k < rowIdx.length; k++) { const c = rowSel[k], pos = rowIdx[k].indexOf(c); for (const j of [rowIdx[k][pos - 1], c, rowIdx[k][pos + 1]]) if (slides[j] && !slides[j].S) mkScene(slides[j].ch.card, slides[j].ch, { brand: false, mode: "studio" }).then(S => { slides[j].S = S; draw(slides[j].cv, S, 0, demoPose(0, j * .7)); }); }
   slides.forEach((s, j) => { if (!s.S && !s.loading) { s.loading = true; setTimeout(() => mkScene(s.ch.card, s.ch, { brand: false, mode: "studio" }).then(S => { if (!s.S) { s.S = S; draw(s.cv, S, 0, demoPose(0, j * .7)); } }), 400 + j * 120); } }); // fill in the remaining cards quietly
 }
 $("bHear").onclick = () => { if (hearing) { player.stop(); setHear(false); } else { player.unlock(); player.play(ST.char.music); setHear(true); trackEvent("music_preview", { id: ST.char.id }); } };
@@ -281,7 +288,7 @@ const fileOf = () => new File([ST.result.blob], `drop-a-dance-${ST.char.id}.${ST
 const shareText = () => T.share.text + (T.publicUrl ? " " + T.publicUrl : ""); // the link is added as soon as publicUrl is set in config/theme.json
 function download() { const a = document.createElement("a"); a.href = URL.createObjectURL(ST.result.blob); a.download = fileOf().name; document.body.append(a); a.click(); a.remove(); trackEvent("video_downloaded"); }
 $("bDl").onclick = download;
-$("bShare").onclick = async () => { trackEvent("share_initiated"); const f = fileOf(); try { if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], text: shareText() }); else { download(); $("rsMsg").textContent = "Sharing files isn’t supported here, so the video was downloaded. Send it from your gallery."; } } catch (e) { if (e.name !== "AbortError") $("rsMsg").textContent = "Couldn’t open sharing. Try Download."; } };
+$("bShare").onclick = async () => { trackEvent("share_initiated"); const f = fileOf(); try { if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], text: shareText() }); else { download(); try { await navigator.clipboard.writeText(shareText()); } catch (e) {} $("rsMsg").textContent = "Sharing files isn’t supported here, so the video was downloaded and the message (with the link) was copied. Paste it when you send the video from your gallery."; } } catch (e) { if (e.name !== "AbortError") $("rsMsg").textContent = "Couldn’t open sharing. Try Download."; } };
 $("bEdit").onclick = () => show(ST.result && ST.result.withText ? "editor" : "hl"); $("bAgain2").onclick = () => { trackEvent("dance_again_clicked"); show("studio"); };
 
 /* ---------- loop & boot ---------- */
@@ -290,7 +297,7 @@ function frame(ts) {
   requestAnimationFrame(frame); const f0 = performance.now(); // keep the loop alive no matter what happens below
   try {
     const t = ts / 1000; for (const v of views) { const p = v.pose(t); draw(v.cv, v.S, p.t != null ? p.t : t, p); if (v.link) placeLink(v.link, v.S); }
-    if (screen === "home") drawHero(t); else if (screen === "chars") { const live = new Set(), near = new Set(); fcount++; for (const k of [0, 1]) { const c = rowSel[k], pos = rowIdx[k].indexOf(c); live.add(c); if (c === selIdx) { near.add(rowIdx[k][pos - 1]); near.add(rowIdx[k][pos + 1]); } } slides.forEach((s, i) => { if (s.S && (live.has(i) || (near.has(i) && fcount % 3 === 0))) draw(s.cv, s.S, t, demoPose(t, i * .7)); }); } /* centre cards every frame, neighbours at a third of the rate */ else if (screen === "studio") studioTick(ts);
+    if (screen === "home") drawHero(t); else if (screen === "chars") { const live = new Set(), near = new Set(); fcount++; const k = rowOf(chars[selIdx]), c = rowSel[k], pos = rowIdx[k].indexOf(c); live.add(c); near.add(rowIdx[k][pos - 1]); near.add(rowIdx[k][pos + 1]); slides.forEach((s, i) => { if (s.S && (live.has(i) || (near.has(i) && fcount % 3 === 0))) draw(s.cv, s.S, t, demoPose(t, i * .7)); }); } /* only the page on screen animates: centre card every frame, its neighbours at a third of the rate */ else if (screen === "studio") studioTick(ts);
     if (!$("sheetBg").hidden && sheetS) draw($("cSheet"), sheetS, t, demoPose(t));
     window.__frameMs = (window.__frameMs || 0) * .9 + (performance.now() - f0) * .1;
   } catch (e) { if (!warned) { warned = true; console.error("frame error", e); } }

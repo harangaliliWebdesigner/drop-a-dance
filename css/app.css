@@ -81,9 +81,15 @@ h1{white-space:pre-line;font-size:clamp(2.3rem,10.5vw,3.3rem);text-align:center;
 .trinfo{display:flex;justify-content:space-between;align-items:baseline;width:100%;font-weight:800;font-variant-numeric:tabular-nums;padding:0 6px}.trinfo b{font:900 1.3rem var(--display);font-style:italic}
 #trim .wrap{padding-bottom:6px}
 
-/* Two carousels on the pick screen: the second row (gouache series) sits under the first */
-#chars .car{--sw:min(40vw,230px,max(108px,calc((100dvh - 470px)/3)));gap:12px;padding-top:6px;padding-bottom:12px}
-#chars .slide{border-width:2.5px;border-radius:20px;box-shadow:5px 5px 0 var(--plum)}
-#chars .badge{top:6px;right:6px;font-size:.62rem;padding:3px 7px}#chars .badge svg{width:12px;height:12px}
-.rowlbl{align-self:flex-start;font:900 .82rem var(--display);font-style:italic;letter-spacing:.04em;text-transform:uppercase;opacity:.85;margin:2px 0 -4px 4px}
-.rowlbl[hidden],.car[hidden]{display:none}
+/* Pick screen: one full-screen page per style series. Swipe sideways for the characters, scroll down for "More styles" */
+#chars .wrap{min-height:0}
+.pgwrap{position:relative;flex:1;min-height:330px;width:100vw;container-type:size}
+.pages{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;display:flex;flex-direction:column}.pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-bottom:40px;box-sizing:border-box}
+@supports (height:1cqh){#chars .car{--sw:min(74vw,340px,max(150px,calc((100cqh - 110px)*2/3)))}}
+.rowlbl{font:900 .86rem var(--display);font-style:italic;letter-spacing:.05em;text-transform:uppercase;opacity:.85}
+.more{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;border:0;background:transparent;color:inherit;font:900 .9rem var(--display);font-style:italic;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;padding:6px 12px}
+.more svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.4s ease-in-out infinite}@keyframes nudge{50%{transform:translateY(4px)}}
+.more.off,.more[hidden],.dots[hidden]{display:none}
+.dots{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}.dots i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.35;transition:.2s}.dots i.on{opacity:1;transform:scale(1.3)}
+@media (prefers-reduced-motion:reduce){.more svg{animation:none}}
