@@ -1,0 +1,304 @@
+{
+ "_note": "Greeting-card designs (v6.7, turn 11 of the Characters sheet). A card id is <layout>-<occasion>, e.g. poster-birthday. Each layout belongs to one character series. The backgrounds are drawn in src/designs.js.",
+ "occasions": {
+  "birthday": {
+   "en": "Happy Birthday!",
+   "he": "יום הולדת שמח!"
+  },
+  "love": {
+   "en": "Love you!",
+   "he": "שולחים לך אהבה!"
+  },
+  "thanks": {
+   "en": "Thank you!",
+   "he": "תודה רבה!"
+  },
+  "congrats": {
+   "en": "Congrats!",
+   "he": "מזל טוב!"
+  }
+ },
+ "message": {
+  "en": "A little dance, just for you",
+  "he": "ריקוד קטן רק בשבילך"
+ },
+ "defaults": {
+  "flat": "poster-birthday",
+  "pixel": "party-birthday"
+ },
+ "layouts": {
+  "poster": {
+   "name": "Poster",
+   "series": "flat",
+   "fonts": [
+    "Archivo Black",
+    "Space Mono",
+    "Rubik",
+    "Heebo"
+   ],
+   "characterPlacement": {
+    "x": 540,
+    "y": 1415,
+    "height": 1000
+   },
+   "text": {
+    "headline": {
+     "box": {
+      "x": 72,
+      "y": 62,
+      "width": 740,
+      "height": 330
+     },
+     "maxLines": 3,
+     "valign": "top",
+     "align": "start",
+     "upper": true,
+     "lh": 0.95,
+     "font": {
+      "stack": [
+       "Archivo Black",
+       "Rubik"
+      ],
+      "weight": 800
+     },
+     "size": 124,
+     "color": "#111111"
+    },
+    "message": {
+     "box": {
+      "x": 110,
+      "y": 1506,
+      "width": 860,
+      "height": 70
+     },
+     "maxLines": 1,
+     "font": {
+      "stack": [
+       "Space Mono",
+       "Heebo"
+      ],
+      "weight": 700
+     },
+     "size": 42,
+     "color": "#111111",
+     "pill": {
+      "fill": "#FFFFFF",
+      "padX": 40,
+      "padY": 16
+     }
+    }
+   },
+   "brand": {
+    "y": 1468,
+    "size": 26,
+    "color": "#111111",
+    "opacity": 0.9
+   }
+  },
+  "arch": {
+   "name": "Arch",
+   "series": "flat",
+   "fonts": [
+    "Archivo Black",
+    "Space Mono",
+    "Rubik",
+    "Heebo"
+   ],
+   "characterPlacement": {
+    "x": 540,
+    "y": 1350,
+    "height": 900
+   },
+   "text": {
+    "headline": {
+     "box": {
+      "x": 60,
+      "y": 1398,
+      "width": 960,
+      "height": 118
+     },
+     "maxLines": 2,
+     "upper": true,
+     "lh": 0.95,
+     "font": {
+      "stack": [
+       "Archivo Black",
+       "Rubik"
+      ],
+      "weight": 800
+     },
+     "size": 96,
+     "color": "#111111"
+    },
+    "message": {
+     "box": {
+      "x": 90,
+      "y": 1520,
+      "width": 900,
+      "height": 50
+     },
+     "maxLines": 1,
+     "font": {
+      "stack": [
+       "Space Mono",
+       "Heebo"
+      ],
+      "weight": 400
+     },
+     "size": 40,
+     "color": "#3A3A3A"
+    }
+   },
+   "brand": {
+    "y": 1602,
+    "size": 24,
+    "color": "#3A3A3A",
+    "opacity": 0.9
+   }
+  },
+  "party": {
+   "name": "Party level",
+   "series": "pixel",
+   "fonts": [
+    "Silkscreen",
+    "Rubik",
+    "Heebo"
+   ],
+   "characterPlacement": {
+    "x": 540,
+    "y": 1440,
+    "height": 687
+   },
+   "text": {
+    "headline": {
+     "box": {
+      "x": 50,
+      "y": 44,
+      "width": 980,
+      "height": 300
+     },
+     "maxLines": 2,
+     "upper": true,
+     "lh": 1.1,
+     "font": {
+      "stack": [
+       "Silkscreen",
+       "Rubik"
+      ],
+      "weight": 700
+     },
+     "size": 92,
+     "color": "#FFFFFF",
+     "hard": {
+      "color": "#1B1220",
+      "w": 8,
+      "drop": 16
+     }
+    },
+    "message": {
+     "box": {
+      "x": 60,
+      "y": 1478,
+      "width": 960,
+      "height": 64
+     },
+     "maxLines": 1,
+     "font": {
+      "stack": [
+       "Silkscreen",
+       "Heebo"
+      ],
+      "weight": 700
+     },
+     "size": 44,
+     "color": "#FFFFFF",
+     "hard": {
+      "color": "#1B1220",
+      "w": 4,
+      "drop": 8
+     }
+    }
+   },
+   "brand": {
+    "y": 1596,
+    "size": 26,
+    "color": "#FFFFFF",
+    "opacity": 1,
+    "outline": "#1B1220"
+   }
+  },
+  "night": {
+   "name": "Night show",
+   "series": "pixel",
+   "fonts": [
+    "Silkscreen",
+    "Rubik",
+    "Heebo"
+   ],
+   "characterPlacement": {
+    "x": 540,
+    "y": 1440,
+    "height": 687
+   },
+   "text": {
+    "headline": {
+     "box": {
+      "x": 140,
+      "y": 96,
+      "width": 800,
+      "height": 230
+     },
+     "maxLines": 2,
+     "upper": true,
+     "lh": 1.15,
+     "font": {
+      "stack": [
+       "Silkscreen",
+       "Rubik"
+      ],
+      "weight": 700
+     },
+     "size": 72,
+     "color": "#FFFFFF",
+     "frame": {
+      "fill": "#1B1220",
+      "ring": "occ0",
+      "ringW": 16,
+      "padX": 48,
+      "padY": 32
+     }
+    },
+    "message": {
+     "box": {
+      "x": 60,
+      "y": 1478,
+      "width": 960,
+      "height": 64
+     },
+     "maxLines": 1,
+     "font": {
+      "stack": [
+       "Silkscreen",
+       "Heebo"
+      ],
+      "weight": 700
+     },
+     "size": 44,
+     "color": "#FFFFFF",
+     "hard": {
+      "color": "#1B1220",
+      "w": 4,
+      "drop": 8
+     }
+    }
+   },
+   "brand": {
+    "y": 1596,
+    "size": 26,
+    "color": "#FFFFFF",
+    "opacity": 1,
+    "outline": "#1B1220"
+   }
+  }
+ }
+}

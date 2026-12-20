@@ -1,7 +1,7 @@
 import { idle, demoDance, pack, poseAt, blendPose } from "./pose.js";
 import { PoseFilter } from "./tracker.js";
 import { setGlow } from "./vector.js";
-import { loadCard, renderCard } from "./card.js";
+import { loadCard, renderCard, designsConfig } from "./card.js";
 import { loadRig, normOf, liveNorm, drawRig } from "./rig.js";
 import { loadModel, startCamera, stopCamera, detect, stats as trkStats } from "./tracking.js";
 import * as FACE from "./face.js";
@@ -11,21 +11,22 @@ import { MusicPlayer, renderMusic } from "./music.js";
 const $ = id => document.getElementById(id), RM = matchMedia("(prefers-reduced-motion:reduce)").matches, Q = new URLSearchParams(location.search), FAST = +Q.get("fast") || 1; setGlow(Q.get("glow") !== "0");
 const DEMO_ASPECT = .5625, DEMO_NORM = { ref: { x: .28125, y: .58 }, torso: .26 };
 let T, chars, styles, STR, player = new MusicPlayer({}), screen = "home", views = [];
-const rigs = {}, ST = { char: null, cardId: null, dur: 60, hl: null, headline: "", message: "", touched: false, music: true, result: null, camTrack: null, includeCam: false }, st = { camOn: false, demo: false, L: null, lost: 99, nrm: {}, counting: false, cdT: 0, sess: null, last: 0 };
+const rigs = {}, ST = { char: null, cardId: null, greetId: null, dur: 60, hl: null, headline: "", message: "", touched: false, music: true, result: null, camTrack: null, includeCam: false }, st = { camOn: false, demo: false, L: null, lost: 99, nrm: {}, counting: false, cdT: 0, sess: null, last: 0 };
 let heroS = null, slides = [], selIdx = 0, studioS = null, edS = null, hlS = null, sheetS = null, sheetCh = null, cardIds = [];
 export function trackEvent(e, p) { (window.__dadEvents = window.__dadEvents || []).push({ e, p, ts: Date.now() }); console.debug("[drop-a-dance]", e, p || ""); if (window.DROPADANCE_ANALYTICS) try { window.DROPADANCE_ANALYTICS(e, p); } catch (_) {} }
 const isPremium = () => T.dev.premiumOverride || Q.get("dev") === "premium", locked = ch => ch.premium && !isPremium();
 const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
 function palette(ch) {
-  const r = document.documentElement.style, set = (bg, ac) => { const dark = lum(bg) <= .3; r.setProperty("--bg", bg); r.setProperty("--accent", ac); r.setProperty("--onbg", dark ? "#FFF3DC" : "#3C0F2B"); r.setProperty("--onacc", lum(ac) > .3 ? "#3C0F2B" : "#FFF3DC"); r.setProperty("--tsh", dark ? "3px 3px 0 #3C0F2B" : "2px 2px 0 rgba(255,255,255,.55)"); };
-  if (!ch) return set("#FD2B8E", "#FFD23F"); set(ch.palette.bg, ch.palette.accent);
+  const r = document.documentElement.style, set = (bg, ac) => { const dark = lum(bg) <= .3; r.setProperty("--bg", bg); r.setProperty("--accent", ac); r.setProperty("--onbg", dark ? "#FFF7E6" : "#111111"); r.setProperty("--onacc", lum(ac) > .3 ? "#111111" : "#FFF7E6"); };
+  document.body.classList.toggle("px", !!ch && ch.series === "pixel");
+  set("#F2EEE6", ch ? ch.palette.accent : "#FFC20E"); // v6.7: every screen sits on paper, so the coloured cards stand out like on the sheet
 }
 const defText = c => T.defaultLang === "en" ? { h: c.text.headline.presetEn, m: c.text.message.presetEn } : { h: c.text.headline.presetHe, m: c.text.message.presetHe };
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const demoPose = (t, ph = 0) => ({ L: idle(t + ph, RM ? 0 : 1), aspect: DEMO_ASPECT, norm: DEMO_NORM }); // previews: standing, arms at the sides
 const DEBUG = Q.get("debug") === "1";
 const getRig = async ch => rigs[ch.id] || (rigs[ch.id] = await loadRig(ch.rig));
-async function mkScene(cardId, ch, over = {}) { const { card, img } = await loadCard(cardId), rig = await getRig(ch); return { card, img, rig, headline: "", message: "", brand: true, brandLine: { prefix: T.card.line, name: T.card.name }, motion: RM ? 0 : 1, charScale: (T.characterScale || {})[over.mode === "studio" ? "studio" : "card"] ?? 1, ...over }; }
+async function mkScene(cardId, ch, over = {}) { const { card, img } = await loadCard(cardId), rig = await getRig(ch); return { card, img, rig, headline: "", message: "", brand: true, brandLine: { prefix: T.card.line, name: T.card.name }, pal: ch.palette, motion: RM ? 0 : 1, charScale: (T.characterScale || {})[over.mode === "studio" ? "studio" : "card"] ?? 1, ...over }; }
 function draw(cv, S, t, p, ox = 0, oy = 0, k) { const ctx = cv.getContext("2d"); k = k || cv.width / 1080; ctx.setTransform(k, 0, 0, k, ox, oy); renderCard(ctx, S, t, p.L, p.aspect, p.norm); }
 
 /* ---------- navigation ---------- */
@@ -39,14 +40,27 @@ document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => show(b.d
 const txt = (id, k) => $(id).textContent = STR[k];
 
 /* ---------- home ---------- */
+// Home hero: two greeting cards side by side, one per style (10a editorial, 10c pixel), dancing. Every few seconds the next character and occasion take over.
+const HERO_STEP = 4, OCCS = ["birthday", "love", "thanks", "congrats"];
 async function enterHome() {
-  const a = chars.find(c => c.id === "pop80") || chars[0], b = chars.find(c => c.id === "hiphop") || chars[1], A = await mkScene(a.card, a, { brand: false, mode: "studio" }), B = await getRig(b);
-  A.card = { ...A.card, studioPlacement: { x: 300, y: 1500, height: 1040 } }; heroS = { A, B };
+  if (heroS) return; const rows = { flat: chars.filter(c => (c.series || "flat") === "flat"), pixel: chars.filter(c => c.series === "pixel") };
+  heroS = { rows, scenes: {}, cv: [0, 1].map(() => Object.assign(document.createElement("canvas"), { width: 324, height: 486 })) };
+  const want = k => [[rows.flat[k % rows.flat.length], ["poster", "arch"][Math.floor(k / 4) % 2] + "-" + OCCS[k % 4]], [rows.pixel[(k + 3) % rows.pixel.length], ["party", "night"][Math.floor(k / 4) % 2] + "-" + OCCS[(k + 2) % 4]]];
+  heroS.want = want; const prep = async k => { for (const [ch, id] of want(k)) if (ch && !heroS.scenes[ch.id + id]) { const S = await mkScene(id, ch, { brand: false }); S.headline = defText(S.card).h; heroS.scenes[ch.id + id] = S; } };
+  heroS.prep = prep; await prep(0); prep(1);
 }
 function drawHero(t) {
-  if (!heroS) return; const cv = $("cHero"), ctx = cv.getContext("2d"), k = cv.width / 1080, p1 = demoPose(t), p2 = demoPose(t, 1.3);
-  ctx.setTransform(k, 0, 0, k, 0, -300 * k); renderCard(ctx, heroS.A, t, p1.L, p1.aspect, p1.norm);
-  const rig = heroS.B, pl = { x: 800, y: 1500, h: 960 }, sc = pl.h / rig.cfg.heightRef; ctx.save(); ctx.translate(pl.x, pl.y); ctx.scale(sc, sc); ctx.translate(-rig.cfg.centerX, -rig.cfg.groundY); drawRig(ctx, rig, p2.L, p2.aspect, p2.norm, t); ctx.restore();
+  if (!heroS) return; const cv = $("cHero"), ctx = cv.getContext("2d"), k = RM ? 0 : Math.floor(t / HERO_STEP), W = cv.width, H = cv.height;
+  if (heroS.k !== k) { heroS.k = k; heroS.prep(k + 1); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
+  heroS.want(k).forEach(([ch, id], i) => {
+    let S = ch && heroS.scenes[ch.id + id]; if (!S) { const [pc, pid] = heroS.want(Math.max(0, k - 1))[i]; S = pc && heroS.scenes[pc.id + pid]; } if (!S) return;
+    const c = heroS.cv[i], p = RM ? demoPose(t, i) : { L: demoDance(t + i * 1.9, 1), aspect: DEMO_ASPECT, norm: DEMO_NORM }; draw(c, S, t + i, p);
+    const w = W * .5, h = w * 1.5, x = i ? W * .72 : W * .28, y = H * .5 + (i ? 14 : -14), tilt = (i ? 4.5 : -4.5) * Math.PI / 180;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); ctx.fillStyle = "rgba(17,17,17,.14)"; ctx.fillRect(-w / 2 + 10, -h / 2 + 14, w, h);
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-w / 2, -h / 2, w, h, i ? 0 : 18) : ctx.rect(-w / 2, -h / 2, w, h); ctx.clip(); ctx.drawImage(c, -w / 2, -h / 2, w, h); ctx.restore();
+    if (i) { ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); ctx.strokeStyle = "#111"; ctx.lineWidth = 6; ctx.strokeRect(-w / 2, -h / 2, w, h); ctx.restore(); }
+  });
 }
 $("bGo").onclick = () => { trackEvent("lets_dance_clicked"); show("chars"); };
 
@@ -66,15 +80,15 @@ async function enterChars() {
     chars.forEach((ch, i) => { const r = rowOf(ch), b = document.createElement("button"), cv = document.createElement("canvas"); cv.width = 360; cv.height = 540; b.className = "slide"; b.setAttribute("aria-label", ch.name); b.append(cv);
       if (ch.premium) { const bd = document.createElement("span"); bd.className = "badge"; bd.innerHTML = '<svg><use href="#i-lock"/></svg>PLUS'; b.append(bd); }
       b.onclick = () => { if (selIdx !== i) { pick(i, true); } else if (locked(ch)) openSheet(ch, "character"); }; cars[r].append(b); slides.push({ b, cv, ch, S: null, row: r }); rowIdx[r].push(i); });
-    cars.forEach((car, r) => { rowSel[r] = rowIdx[r][0]; let tm; car.addEventListener("scroll", () => { clearTimeout(tm); tm = setTimeout(() => { const mid = car.scrollLeft + car.clientWidth / 2; let bi = rowIdx[r][0], bd = 1e9; for (const i of rowIdx[r]) { const s = slides[i], d = Math.abs(s.b.offsetLeft + s.b.offsetWidth / 2 - mid); if (d < bd) { bd = d; bi = i; } } if (bi !== selIdx) pick(bi); else rowSel[r] = bi; }, 60); }); });
-    let ptm; pages.addEventListener("scroll", () => { clearTimeout(ptm); ptm = setTimeout(() => setPage(Math.round(pages.scrollTop / Math.max(1, pages.clientHeight)), true), 90); });
+    cars.forEach((car, r) => { rowSel[r] = rowIdx[r][0]; let tm; car.addEventListener("scroll", () => { clearTimeout(tm); tm = setTimeout(() => { const mid = car.scrollLeft + car.clientWidth / 2; let bi = rowIdx[r][0], bd = 1e9; for (const i of rowIdx[r]) { const s = slides[i], d = Math.abs(s.b.offsetLeft + s.b.offsetWidth / 2 - mid); if (d < bd) { bd = d; bi = i; } } if (screen !== "chars") return; if (bi !== selIdx) pick(bi); else rowSel[r] = bi; }, 60); }); });
+    let ptm; pages.addEventListener("scroll", () => { clearTimeout(ptm); ptm = setTimeout(() => { if (screen === "chars") setPage(Math.round(pages.scrollTop / Math.max(1, pages.clientHeight)), true); }, 90); });
     $("bMore").onclick = () => pages.scrollTo({ top: (pageNow + 1) * pages.clientHeight, behavior: RM ? "auto" : "smooth" });
     $("pgDots").hidden = $("bMore").hidden = ROWS.length < 2;
   }
   txt("cTitle", "chars.title"); txt("cMore", "chars.more"); pick(Math.max(0, chars.indexOf(ST.char)), "instant");
 }
 async function pick(i, scroll) {
-  selIdx = i; const ch = chars[i], r = rowOf(ch); rowSel[r] = i; ST.char = ch; ST.cardId = ch.card; palette(ch); setPage(r, false);
+  selIdx = i; const ch = chars[i], r = rowOf(ch); rowSel[r] = i; ST.char = ch; ST.cardId = ch.card; greetFor(ch); palette(ch); setPage(r, false);
   slides.forEach((s, j) => s.b.classList.toggle("sel", j === i)); if (scroll) slides[i].b.scrollIntoView({ inline: "center", block: "nearest", behavior: RM || scroll === "instant" ? "auto" : "smooth" });
   $("cName").textContent = ch.name; $("cTag").textContent = ch.tagline; $("bPick").textContent = locked(ch) ? STR["chars.locked"] : `${STR["chars.dance"]} ${ch.name}`; setHear(hearing); player.preload(ch.music); if (hearing) player.play(ch.music);
   trackEvent("character_selected", { id: ch.id }); for (let k = 0; k < rowIdx.length; k++) { const c = rowSel[k], pos = rowIdx[k].indexOf(c); for (const j of [rowIdx[k][pos - 1], c, rowIdx[k][pos + 1]]) if (slides[j] && !slides[j].S) mkScene(slides[j].ch.card, slides[j].ch, { brand: false, mode: "studio" }).then(S => { slides[j].S = S; draw(slides[j].cv, S, 0, demoPose(0, j * .7)); }); }
@@ -85,7 +99,7 @@ $("bPick").onclick = () => { if (locked(ST.char)) { trackEvent("premium_characte
 
 /* ---------- premium sheet ---------- */
 async function openSheet(ch, reason) {
-  sheetCh = ch; const sh = $("sheet"), r = sh.style; r.setProperty("--bg", ch.palette.bg); r.setProperty("--accent", ch.palette.accent); r.setProperty("--onbg", lum(ch.palette.bg) > .3 ? "#171717" : "#FFF8E9");
+  sheetCh = ch; const sh = $("sheet"), r = sh.style; r.setProperty("--bg", ch.palette.bg); r.setProperty("--accent", ch.palette.accent); r.setProperty("--onbg", lum(ch.palette.bg) > .3 ? "#111111" : "#FFF7E6");
   txt("shT", "plus.title"); txt("shS", "plus.sub"); $("shPerks").innerHTML = STR["plus.perks"].map(p => `<li><svg><use href="#i-check"/></svg>${p}</li>`).join(""); $("bShCta").textContent = `${STR["plus.cta"]} — ${T.plus.price}`; txt("bShWait", "plus.waitlist"); txt("bShLater", "plus.later"); $("shThanks").hidden = true;
   $("sheetBg").hidden = false; $("bShCta").focus(); sheetS = await mkScene(ch.card, ch, { brand: false, mode: "studio" }); trackEvent("premium_sheet_opened", { id: ch.id, reason });
 }
@@ -261,12 +275,24 @@ $("bHlCard").onclick = () => show("editor"); $("bHlAgain").onclick = () => { tra
 /* ---------- editor ---------- */
 async function enterEditor() {
   txt("eT", "ed.title"); txt("eH", "ed.headline"); txt("eM", "ed.message"); txt("eTpl", "ed.templates"); txt("bSend", "ed.cta");
-  const card = (await loadCard(ST.cardId)).card; if (!ST.touched) { ST.headline = defText(card).h; ST.message = defText(card).m; }
+  const card = (await loadCard(ST.greetId)).card; if (!ST.touched) { ST.headline = defText(card).h; ST.message = defText(card).m; }
   $("inHead").value = ST.headline; $("inMsg").value = ST.message; musicLabel(); presets(); refreshCamUI(); await templates(); await rebuildEd();
 }
-async function rebuildEd() { edS = await mkScene(ST.cardId, ST.char, { headline: ST.headline, message: ST.message }); if (screen === "editor") views = [{ cv: $("cEd"), S: edS, link: $("lnEd"), pose: t => { const d = clipDur(), tt = t % d; edS.camFrame = ST.includeCam ? camFrameAt(ST.camTrack, tt * 1000) : null; return { L: poseAt(ST.hl, tt), aspect: ST.hl.aspect, norm: ST.hl.norm, t: tt }; } }]; }
+async function rebuildEd() { edS = await mkScene(ST.greetId, ST.char, { headline: ST.headline, message: ST.message }); if (screen === "editor") views = [{ cv: $("cEd"), S: edS, link: $("lnEd"), pose: t => { const d = clipDur(), tt = t % d; edS.camFrame = ST.includeCam ? camFrameAt(ST.camTrack, tt * 1000) : null; return { L: poseAt(ST.hl, tt), aspect: ST.hl.aspect, norm: ST.hl.norm, t: tt }; } }]; }
 function presets() { for (const [id, list] of [["prE", T.presets.en], ["prH", T.presets.he]]) { const box = $(id); box.replaceChildren(); list.forEach(p => { const b = document.createElement("button"); b.className = "chip"; b.textContent = p; b.onclick = () => { ST.headline = p; ST.touched = true; $("inHead").value = p; if (edS) edS.headline = p; }; box.append(b); }); } }
-async function templates() { const box = $("tpls"); box.replaceChildren(); for (const id of cardIds) { const { img } = await loadCard(id), b = document.createElement("button"), cv = document.createElement("canvas"); cv.width = 52; cv.height = 78; cv.getContext("2d").drawImage(img.bg, 0, 0, 52, 78); b.className = "tpl" + (id === ST.cardId ? " on" : ""); b.setAttribute("aria-label", id); b.append(cv); b.onclick = async () => { ST.cardId = id; if (!ST.touched) { const c = (await loadCard(id)).card; ST.headline = defText(c).h; ST.message = defText(c).m; $("inHead").value = ST.headline; $("inMsg").value = ST.message; } box.querySelectorAll(".tpl").forEach(x => x.classList.remove("on")); b.classList.add("on"); trackEvent("template_selected", { id }); rebuildEd(); }; box.append(b); } }
+// Card design: the two layouts of the character's series (10a: Poster, Arch · 10c: Party level, Night show), each in four occasions
+async function templates() {
+  const box = $("tpls"), D = await designsConfig(), series = ST.char.series || "flat", ids = []; box.replaceChildren();
+  for (const [lk, L] of Object.entries(D.layouts)) if (L.series === series) for (const o of Object.keys(D.occasions)) ids.push(lk + "-" + o);
+  for (const id of ids) {
+    const S = await mkScene(id, ST.char, { noChar: true }), b = document.createElement("button"), cv = document.createElement("canvas"); cv.width = 144; cv.height = 216;
+    const c = S.card, h = defText(c).h; S.headline = h; S.message = ""; draw(cv, S, 0, demoPose(0));
+    b.className = "tpl" + (id === ST.greetId ? " on" : ""); b.setAttribute("aria-label", c.name); b.title = c.name; b.append(cv);
+    b.onclick = async () => { const was = (await loadCard(ST.greetId)).card; ST.greetId = id; const wasH = defText(was).h; if (!ST.touched || ST.headline === wasH) { ST.headline = defText(c).h; if (!ST.touched) ST.message = defText(c).m; $("inHead").value = ST.headline; $("inMsg").value = ST.message; } box.querySelectorAll(".tpl").forEach(x => x.classList.remove("on")); b.classList.add("on"); trackEvent("template_selected", { id }); rebuildEd(); };
+    box.append(b);
+  }
+}
+function greetFor(ch) { const series = ch.series || "flat", cur = ST.greetId || "", lay = cur.split("-")[0], D = greetFor.D; if (!D) return; if (!cur || (D.layouts[lay] || {}).series !== series) { ST.greetId = D.defaults[series] || D.defaults.flat; } }
 $("inHead").oninput = e => { ST.headline = e.target.value; ST.touched = true; if (edS) edS.headline = ST.headline; }; $("inMsg").oninput = e => { ST.message = e.target.value; ST.touched = true; if (edS) edS.message = ST.message; };
 function musicLabel() { $("eMu").textContent = `${STR["ed.music"]}: ${ST.music ? "On" : "Off"}`; $("bEdMusic").classList.toggle("on", ST.music); }
 $("bEdMusic").onclick = () => { ST.music = !ST.music; musicLabel(); }; $("bSend").onclick = () => runExport(true);
@@ -275,11 +301,11 @@ $("bEdMusic").onclick = () => { ST.music = !ST.music; musicLabel(); }; $("bSend"
 async function runExport(withText) {
   show("making"); txt("mkT", "make.title"); $("barFill").style.width = "0%"; $("mkMsg").textContent = "";
   try {
-    const S = await mkScene(ST.cardId, ST.char, { headline: withText ? ST.headline : "", message: withText ? ST.message : "" }), e = T.export, dur = clipDur(), tr = ST.hl, t0 = performance.now(); let audio = null;
+    const S = await mkScene(withText ? ST.greetId : ST.cardId, ST.char, { headline: withText ? ST.headline : "", message: withText ? ST.message : "" }), e = T.export, dur = clipDur(), tr = ST.hl, t0 = performance.now(); let audio = null;
     if (ST.music) try { audio = await renderMusic(styles[ST.char.music], dur); } catch (err) { console.warn("music render failed", err); }
     const res = await exportVideo({ duration: dur, fps: e.fps, w: e.width, h: e.height, audio, onProgress: p => { $("barFill").style.width = Math.round(p * 100) + "%"; },
       draw: (t, ctx, W) => { const k = W / 1080; ctx.setTransform(k, 0, 0, k, 0, 0); S.camFrame = ST.includeCam ? camFrameAt(ST.camTrack, t * 1000) : null; renderCard(ctx, S, t, poseAt(tr, Math.min(t, tr.duration)), tr.aspect, tr.norm); } });
-    res.ms = Math.round(performance.now() - t0); res.withText = withText; ST.result = res; trackEvent("video_exported", { method: res.method, ext: res.ext, audio: res.audio, ms: res.ms, camWindow: !!(ST.includeCam && ST.camTrack) }); if (withText) trackEvent("greeting_created", { card: ST.cardId, char: ST.char.id }); showResult();
+    res.ms = Math.round(performance.now() - t0); res.withText = withText; ST.result = res; trackEvent("video_exported", { method: res.method, ext: res.ext, audio: res.audio, ms: res.ms, camWindow: !!(ST.includeCam && ST.camTrack) }); if (withText) trackEvent("greeting_created", { card: ST.greetId, char: ST.char.id }); showResult();
   } catch (err) { console.error(err); show(withText ? "editor" : "hl"); alert("Sorry, we couldn’t make the video: " + err.message); }
 }
 function showResult() {
@@ -309,6 +335,6 @@ async function boot() {
   [T, { characters: chars }, styles] = await Promise.all(["config/theme.json", "config/characters.json", "config/music.json"].map(u => fetch(u).then(r => r.json()))); STR = T.strings; player = new MusicPlayer(styles); cardIds = chars.map(c => c.card);
   const r = document.documentElement.style; r.setProperty("--display", `"${T.fonts.display}","Rubik","Arial Black",Georgia,serif`); r.setProperty("--ui", `"${T.fonts.ui}",system-ui,sans-serif`);
   $("hH1").textContent = STR["home.h1"]; $("hSub").textContent = STR["home.sub"]; $("hSub2").textContent = STR["home.sub2"]; $("bGo").textContent = STR["home.cta"]; $("hSteps").innerHTML = STR["home.steps"].map((s, i) => `<li><i><svg><use href="#${["i-choose", "i-dance", "i-share"][i]}"/></svg></i>${s}</li>`).join("");
-  ST.char = chars[0]; ST.cardId = chars[0].card; trackEvent("app_opened"); show("home"); requestAnimationFrame(frame); window.__dad = { ST, st, show, chars, get T() { return T; }, trackEvent };
+  greetFor.D = await designsConfig(); ST.char = chars[0]; ST.cardId = chars[0].card; greetFor(chars[0]); trackEvent("app_opened"); show("home"); requestAnimationFrame(frame); window.__dad = { ST, st, show, chars, get T() { return T; }, trackEvent };
 }
 boot().catch(e => { document.body.innerHTML = "<p style='padding:24px;font-family:sans-serif'>Couldn’t start the app: " + e.message + "</p>"; console.error(e); });

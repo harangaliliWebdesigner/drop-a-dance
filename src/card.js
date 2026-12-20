@@ -1,24 +1,46 @@
 // Greeting-card renderer. The live preview, the studio and the exported video all use this one function.
 import { drawRig } from "./rig.js";
+import { drawDesign, OCC } from "./designs.js";
 const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error("failed to load " + src)); i.src = src; });
-const cache = {};
+const cache = {}; let DESIGNS = null;
+export const designsConfig = async () => DESIGNS || (DESIGNS = await (await fetch("config/cards.json")).json());
+// A greeting-card design id is <layout>-<occasion> (config/cards.json). Anything else is a folder in assets/cards/ (the plain backgrounds used by the pick screen and the studio).
+async function designCard(id) {
+  const D = await designsConfig(), [layout, occ] = id.split("-"), L = D.layouts[layout], o = D.occasions[occ]; if (!L || !o) return null;
+  const T = JSON.parse(JSON.stringify(L.text)), cols = OCC[occ];
+  for (const k of ["headline", "message"]) { const f = T[k].frame; if (f && /^occ\d$/.test(f.ring)) f.ring = cols[+f.ring[3]]; }
+  Object.assign(T.headline, { presetEn: o.en, presetHe: o.he }); Object.assign(T.message, { presetEn: D.message.en, presetHe: D.message.he });
+  return { id, name: `${L.name} · ${o.en.replace(/!$/, "")}`, series: L.series, size: { width: 1080, height: 1620 }, duration: 6, fps: 30, fonts: L.fonts, layers: { decor: [] }, design: { layout, occ }, characterPlacement: L.characterPlacement, studioPlacement: L.studioPlacement || L.characterPlacement, cam: L.cam || { x: 808, y: 1005, width: 236, height: 315, radius: 26 }, text: T, brand: L.brand };
+}
 export async function loadCard(id) {
   if (cache[id]) return cache[id];
-  const base = `assets/cards/${id}/`, card = await (await fetch(base + "card.json")).json(), L = card.layers, img = {};
-  img.bg = await loadImg(base + L.background); img.decor = await Promise.all((L.decor || []).map(d => loadImg(base + d.file)));
-  const fams = card.fonts || ["Rubik", "Heebo"]; await Promise.all(fams.map(f => document.fonts.load(`800 40px "${f}"`).catch(() => {}))); await Promise.all(fams.map(f => document.fonts.load(`400 40px "${f}"`).catch(() => {})));
+  const dc = await designCard(id); let card, img = { decor: [] };
+  if (dc) card = dc;
+  else { const base = `assets/cards/${id}/`, L = (card = await (await fetch(base + "card.json")).json()).layers; img.bg = await loadImg(base + L.background); img.decor = await Promise.all((L.decor || []).map(d => loadImg(base + d.file))); }
+  const fams = card.fonts || ["Rubik", "Heebo"]; await Promise.all(fams.flatMap(f => [800, 700, 400].map(w => document.fonts.load(`${w} 40px "${f}"`).catch(() => {}))));
   return cache[id] = { card, img };
 }
 const HEB = /[֐-׿]/;
 function wrap(ctx, text, maxW) { const w = text.split(/\s+/).filter(Boolean), lines = []; let cur = ""; for (const x of w) { const t = cur ? cur + " " + x : x; if (ctx.measureText(t).width <= maxW || !cur) cur = t; else { lines.push(cur); cur = x; } } if (cur) lines.push(cur); return lines; }
+const famOf = f => (f.stack || [f.family || "Rubik"]).map(q => `"${q}"`).join(", ") + ', "Heebo", system-ui, sans-serif';
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+// spec options: align ("center" | "start"), valign ("middle" | "top"), upper, lh (line height), stroke, shadow,
+// pill {fill,padX,padY} (rounded box behind the text), frame {fill,ring,ringW,padX,padY} (pixel box with a coloured ring), hard {color,w,drop} (pixel outline + drop shadow)
 function drawText(ctx, spec, raw) {
-  const text = (raw || "").trim(); if (!text) return; const b = spec.box, f = spec.font || {}; let size = spec.size, lines; ctx.direction = HEB.test(text) ? "rtl" : "ltr";
-  for (; size >= 22; size -= 4) { ctx.font = `${f.weight || 700} ${size}px "${f.family || "Rubik"}", "Heebo", system-ui, sans-serif`; lines = wrap(ctx, text, b.width); if ((!spec.maxLines || lines.length <= spec.maxLines) && lines.length * size * 1.1 <= b.height && lines.every(l => ctx.measureText(l).width <= b.width)) break; }
-  ctx.save(); ctx.translate(b.x + b.width / 2, b.y + b.height / 2); ctx.rotate((spec.rotate || 0) * Math.PI / 180); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
-  const lh = size * 1.1, y0 = -((lines.length - 1) * lh) / 2, sw = spec.stroke ? (spec.strokeWidth || 8) * size / spec.size : 0;
+  let text = (raw || "").trim(); if (!text) return; if (spec.upper) text = text.toUpperCase();
+  const b = spec.box, f = spec.font || {}, rtl = HEB.test(text), lhK = spec.lh || 1.1; let size = spec.size, lines; ctx.direction = rtl ? "rtl" : "ltr";
+  for (; size >= 22; size -= 4) { ctx.font = `${f.weight || 700} ${size}px ${famOf(f)}`; lines = wrap(ctx, text, b.width); if ((!spec.maxLines || lines.length <= spec.maxLines) && lines.length * size * lhK <= b.height && lines.every(l => ctx.measureText(l).width <= b.width)) break; }
+  const lh = size * lhK, start = spec.align === "start", top = spec.valign === "top", tw = Math.max(...lines.map(l => ctx.measureText(l).width)), th = lines.length * lh;
+  ctx.save(); ctx.translate(b.x + b.width / 2, b.y + b.height / 2); ctx.rotate((spec.rotate || 0) * Math.PI / 180); ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+  const x = start ? (rtl ? b.width / 2 : -b.width / 2) : 0, y0 = top ? -b.height / 2 + lh / 2 : -((lines.length - 1) * lh) / 2; ctx.textAlign = start ? (rtl ? "right" : "left") : "center";
+  if (spec.pill) { const p = spec.pill, w = tw + 2 * p.padX, h = th + 2 * p.padY; ctx.fillStyle = p.fill; rrect(ctx, x - (start ? (rtl ? w - p.padX : p.padX) : w / 2), y0 - lh / 2 - p.padY, w, h, Math.min(h / 2, p.radius ?? 999)); ctx.fill(); }
+  if (spec.frame) { const p = spec.frame, w = tw + 2 * p.padX, h = th + 2 * p.padY, X = -w / 2, Y = y0 - lh / 2 - p.padY, r = p.ringW; ctx.fillStyle = p.fill; ctx.fillRect(X - 2 * r, Y - 2 * r, w + 4 * r, h + 4 * r); ctx.fillStyle = p.ring; ctx.fillRect(X - r, Y - r, w + 2 * r, h + 2 * r); ctx.fillStyle = p.fill; ctx.fillRect(X, Y, w, h); }
+  const sw = spec.stroke ? (spec.strokeWidth || 8) * size / spec.size : 0, hk = size / spec.size;
   lines.forEach((l, i) => {
-    if (spec.shadow) { ctx.fillStyle = spec.shadow.color; if (spec.stroke) { ctx.strokeStyle = spec.shadow.color; ctx.lineWidth = sw; ctx.strokeText(l, spec.shadow.dx, y0 + i * lh + spec.shadow.dy); } ctx.fillText(l, spec.shadow.dx, y0 + i * lh + spec.shadow.dy); }
-    if (spec.stroke) { ctx.strokeStyle = spec.stroke; ctx.lineWidth = sw; ctx.strokeText(l, 0, y0 + i * lh); } ctx.fillStyle = spec.color; ctx.fillText(l, 0, y0 + i * lh);
+    const y = y0 + i * lh;
+    if (spec.hard) { const H = spec.hard, w = Math.max(2, Math.round(H.w * hk)), d = Math.round((H.drop || 0) * hk); ctx.fillStyle = H.color; if (d) for (const [dx, dy] of [[d, d], [d + w, d], [d, d + w]]) ctx.fillText(l, x + dx, y + dy); for (const [dx, dy] of [[w, 0], [-w, 0], [0, w], [0, -w], [w, w], [-w, -w], [w, -w], [-w, w]]) ctx.fillText(l, x + dx, y + dy); }
+    if (spec.shadow) { ctx.fillStyle = spec.shadow.color; if (spec.stroke) { ctx.strokeStyle = spec.shadow.color; ctx.lineWidth = sw; ctx.strokeText(l, x + spec.shadow.dx, y + spec.shadow.dy); } ctx.fillText(l, x + spec.shadow.dx, y + spec.shadow.dy); }
+    if (spec.stroke) { ctx.strokeStyle = spec.stroke; ctx.lineWidth = sw; ctx.strokeText(l, x, y); } ctx.fillStyle = spec.color; ctx.fillText(l, x, y);
   }); ctx.restore();
 }
 function decor(ctx, S, z, t) {
@@ -36,6 +58,7 @@ function brandLine(ctx, S, W) {
   ctx.save(); ctx.globalAlpha = b.opacity; ctx.direction = "ltr"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = b.color;
   const pre = bl.prefix + " ", f1 = `500 ${size}px "Heebo", system-ui, sans-serif`, f2 = `800 ${size}px "Heebo", system-ui, sans-serif`;
   ctx.font = f1; const w1 = ctx.measureText(pre).width; ctx.font = f2; const w2 = ctx.measureText(bl.name).width, x0 = (W - w1 - w2) / 2;
+  if (b.outline) { ctx.save(); ctx.strokeStyle = b.outline; ctx.lineWidth = size * .22; ctx.lineJoin = "round"; ctx.font = f1; ctx.strokeText(pre, x0, y); ctx.font = f2; ctx.strokeText(bl.name, x0 + w1, y); ctx.fillStyle = b.outline; ctx.fillRect(x0 + w1 - size * .11, y + size * .03, w2 + size * .22, Math.max(2, size * .07) + size * .22); ctx.restore(); }
   ctx.font = f1; ctx.fillText(pre, x0, y); ctx.font = f2; ctx.fillText(bl.name, x0 + w1, y);
   ctx.globalAlpha = 1; ctx.fillRect(x0 + w1, y + size * .14, w2, Math.max(2, size * .07)); ctx.restore();
   S.linkRect = { x: x0 + w1 - 6, y: y - size * 1.05, w: w2 + 12, h: size * 1.5 };
@@ -51,7 +74,8 @@ function camWindow(ctx, S) { // the optional small "I'm dancing" camera window (
 // S.mode === "studio": no text, bigger character (live dancing view). Anything else: the finished card.
 export function renderCard(ctx, S, t, pose, aspect, norm) {
   const { card, img } = S, W = card.size.width, H = card.size.height, studio = S.mode === "studio"; ctx.clearRect(0, 0, W, H);
-  ctx.drawImage(img.bg, 0, 0, W, H); decor(ctx, S, "back", t);
+  if (card.design) drawDesign(ctx, card.design, S.motion === 0 ? 0 : t, S.pal); else ctx.drawImage(img.bg, 0, 0, W, H); decor(ctx, S, "back", t);
+  if (S.noChar) { const T = card.text; drawText(ctx, T.headline, S.headline); drawText(ctx, T.message, S.message); return; }
   const pl = (studio && card.studioPlacement) || card.characterPlacement, rig = S.rig, sc = (S.charScale || 1) * pl.height / rig.cfg.heightRef;
   ctx.save(); ctx.translate(pl.x, pl.y); ctx.scale(sc, sc); ctx.translate(-(rig.cfg.centerX ?? 500), -rig.cfg.groundY); drawRig(ctx, rig, pose, aspect, norm, t); ctx.restore();
   decor(ctx, S, "front", t); S.linkRect = null;

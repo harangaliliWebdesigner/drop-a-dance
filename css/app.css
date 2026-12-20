@@ -100,3 +100,68 @@ h1{white-space:pre-line;font-size:clamp(2.3rem,10.5vw,3.3rem);text-align:center;
 
 .ld{display:flex;flex-direction:column;gap:6px;width:100%;align-items:stretch;text-align:center;font:700 .85rem var(--ui)}.ld[hidden]{display:none}.ld .bar{height:20px}.ld .bar i{transition:width .2s}
 body::after{display:none}
+
+/* ======================================================================================================
+   v6.7: editorial look to match the 10a cards (flat fills, no outlines, black ink, Archivo Black + Space Mono),
+   and a pixel look (Silkscreen, square corners, hard black shadows) whenever a 10c pixel character is picked (body.px).
+   ====================================================================================================== */
+:root{--ink:#111;--plum:#111;--cream:#FFF7E6;--paper:#FFFFFF;--yellow:#FFC20E;--red:#EE1C2E;--blue:#048FD1;--magenta:#E8177D;--green:#0E9B4A;
+  --display:"Archivo Black","Rubik","Arial Black",sans-serif!important;--mono:"Space Mono",ui-monospace,monospace;--sh:none;--tsh:none;--r:22px;--frame:none}
+body{background:var(--bg);color:var(--ink)}
+h1,h2,.cname,.timer b,.trinfo b{font-family:var(--display);font-style:normal;font-weight:400;text-transform:uppercase;letter-spacing:-.02em;text-shadow:none}
+h1{font-size:clamp(2rem,9vw,2.9rem);line-height:.95}h2{font-size:1.6rem}.cname{font-size:2rem;text-shadow:none}
+.ctag{font:600 1rem var(--ui);font-style:normal;text-transform:none;letter-spacing:0;opacity:.8}
+.sub{font-weight:500}
+.btn{border:0;box-shadow:none;background:var(--paper);color:var(--ink);font:400 1rem var(--display);text-transform:uppercase;letter-spacing:.02em;transition:transform .08s,background .2s}
+.btn:active{transform:scale(.97);box-shadow:none}
+.btn.big{background:var(--ink);color:var(--cream);font:400 1.15rem var(--display);font-style:normal;text-transform:uppercase}
+.btn.pink{background:var(--ink);color:var(--cream)}.btn.alt{background:var(--paper);color:var(--ink)}
+.btn.ico{border:0;background:var(--paper);color:var(--ink)}
+.chip{border:0;box-shadow:none;background:rgba(255,255,255,.88);color:var(--ink);font:700 .82rem var(--mono);letter-spacing:.01em}
+.chip.on{background:var(--ink);color:var(--cream)}.chip:active{transform:scale(.97);box-shadow:none}
+.hero,.slide,.stagebox,.phone,.vid,.sheet canvas{border:0;box-shadow:var(--frame);border-radius:var(--r)}
+.hero{background:transparent;border-radius:0;aspect-ratio:720/760;width:min(100%,440px);overflow:visible}
+.slide{background:transparent}
+.badge{background:var(--ink);color:var(--yellow);font:700 .72rem var(--mono);text-transform:uppercase}
+.plus-tag{font:700 .8rem var(--mono);background:var(--ink);color:var(--yellow)}
+.timer{border:0;box-shadow:none;background:var(--paper);color:var(--ink)}.timer b{font-size:1.25rem;font-family:var(--mono);font-weight:700}
+.pill{border:0;box-shadow:none;background:var(--paper);color:var(--ink);font:700 .8rem var(--mono)}
+.intro{background:var(--cream);color:var(--ink)}.intro h2{font-size:1.35rem}
+.cd{font:400 8rem var(--display);color:var(--yellow);-webkit-text-stroke:5px var(--ink)}
+.fld{font:700 .8rem var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.fld input,.fld textarea{border:2px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);text-transform:none;letter-spacing:0;font:500 1.05rem var(--ui)}
+.tpls{gap:10px}.tpl{width:72px;border:0;border-radius:8px;background:transparent;transition:transform .15s}.tpl.on{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink);transform:translateY(-2px)}
+.bar{border:0;background:rgba(17,17,17,.12)}.bar i{background:repeating-linear-gradient(-45deg,var(--ink) 0 10px,var(--yellow) 10px 20px)}
+.tl{border:0;box-shadow:none;background:var(--paper)}.tl .hd{border:0;background:var(--yellow);box-shadow:none}.tl .hd::after{background:var(--ink)}.tl .win{box-shadow:0 0 0 2px var(--ink)}
+.sheet{border:0}.perks svg{border:0;background:var(--ink);color:var(--yellow)}.thanks{border:0}
+.rowlbl,.more{font:700 .78rem var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase}
+.rowlbl{background:var(--ink);color:var(--cream);padding:3px 9px;border-radius:5px;opacity:1}
+.steps{counter-reset:st;gap:8px}.steps li{font:700 .78rem var(--mono);text-transform:uppercase;letter-spacing:.06em;text-shadow:none;color:var(--ink);flex-direction:row;justify-content:center;gap:8px}
+.steps i{width:38px;height:38px;border:0;box-shadow:none}.steps li:nth-child(1) i{background:var(--yellow)}.steps li:nth-child(2) i{background:var(--red);color:#fff}.steps li:nth-child(3) i{background:var(--blue);color:#fff}.steps svg{width:20px;height:20px}
+.vol input{accent-color:var(--ink)}
+/* the wordmark replaces the old logo picture */
+.wm{font:400 1rem var(--display);text-transform:uppercase;letter-spacing:-.03em;line-height:.88;color:var(--ink);user-select:none}
+.wm.big{font-size:clamp(3.1rem,15vw,4.6rem);display:flex;flex-direction:column;align-items:flex-start;margin:6px auto 0;width:max-content}
+.wm.big span:last-child{position:relative}
+.wm .dot{position:absolute;display:block;border-radius:50%}.wm .d1{width:.2em;height:.2em;background:var(--red);right:-.32em;top:-.06em;animation:bob 2.6s ease-in-out infinite}
+.wm .d2{width:.14em;height:.36em;background:var(--blue);border-radius:2px;right:-.62em;top:.22em;transform:rotate(28deg);animation:bob 3.1s ease-in-out infinite .4s}.wm .d3{width:.16em;height:.16em;background:var(--yellow);right:-.5em;top:.62em;animation:bob 2.8s ease-in-out infinite .9s}
+.wm.sm{font-size:1.05rem;line-height:1;padding:6px 0}
+/* home: a striped band at the foot of the screen, like the cards */
+#home::after{content:"";position:fixed;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 14px,var(--cream) 14px 28px);pointer-events:none}
+#home .wrap{gap:14px;padding-bottom:18px}#home h1{color:var(--ink)}
+@media (min-width:860px) and (max-aspect-ratio:3/1){#home .wm.big{font-size:min(4.4rem,9vh)}#home .hero{width:min(100%,calc((100dvh - 200px)*720/760),480px)}}
+
+/* ---------------- pixel look (10c characters) ---------------- */
+body.px{--display:"Silkscreen","Rubik",monospace!important;--r:0px;--frame:0 0 0 4px #111,8px 8px 0 4px #111}
+body.px h1,body.px h2,body.px .cname{font-weight:700;letter-spacing:0}
+body.px .cname{font-size:1.7rem}
+body.px .btn{border-radius:0;border:3px solid #111;box-shadow:4px 4px 0 #111;font-weight:700}
+body.px .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 #111}
+body.px .btn.big{font-size:1.05rem}
+body.px .btn.ico{border-radius:0}
+body.px .chip,body.px .pill,body.px .timer{border-radius:0;box-shadow:3px 3px 0 #111;border:2px solid #111}
+body.px .fld input,body.px .fld textarea,body.px .tpl,body.px .tl,body.px .tl canvas,body.px .bar,body.px .rowlbl{border-radius:0}
+body.px .tl .win,body.px .tl .hd{border-radius:0}
+body.px .stagebox,body.px .phone,body.px .vid{margin:4px}
+body.px .stagebox canvas,body.px .slide canvas{image-rendering:pixelated}
+@media (prefers-reduced-motion:reduce){.wm .dot{animation:none}}

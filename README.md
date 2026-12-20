@@ -106,3 +106,14 @@ Compare with the old behaviour: `?model=lite&3d=0&debug=1`. Test: `node tests/wo
 - **Flat backgrounds:** every card is one flat colour (10a: `assets/cards/<id>/`, 10c: `assets/cards/<id>-px/`), no decor shapes, no floating stars or grain; the page colour follows the card. Text on the cards is dark plum.
 - **Loading bar:** after "Allow camera" the studio shows a progress bar (script, then the real model download bytes, then model start). The model file is kept in memory, so a slower-phone fallback does not download again.
 - **Texts:** all explanatory strings in `config/theme.json` are shorter.
+
+## v6.7 — greeting cards 11a–11d, new home screen, editorial and pixel UI
+
+- **Greeting cards (turn 11 of the Characters sheet):** two layouts per style, each in four occasions (birthday, love, thanks, congrats), so the "Card design" row in the editor shows eight cards for the picked character's series.
+  - 10a editorial characters: **11a Poster** (stacked headline, pale sun, confetti, motif at the edges, striped band with the message in a white pill) and **11b Arch** (cream card, dotted arch in the character's colour, striped rug, flag garland, greeting under the arch).
+  - 10c pixel characters: **11c Party level** (54×81 pixel grid: sky, drifting clouds, bunting, bobbing motifs, grass and dirt, a gift on birthdays) and **11d Night show** (night sky, twinkling stars, three pixel fireworks, checkered floor, headline in a framed pixel box).
+  - The backgrounds are drawn in code (`src/designs.js`) so they move on a loop in the 6-second clip. The layouts, text boxes and preset headlines are in `config/cards.json`; a card id is `<layout>-<occasion>`, e.g. `poster-birthday`. Picking another occasion swaps the headline unless you typed your own.
+  - The plain `assets/cards/<id>/` backgrounds are still used for the pick screen, the studio and the highlight video.
+- **Home screen:** the logo picture is replaced by a type wordmark, and the hero shows two of the new greeting cards (one editorial, one pixel) dancing, with the next character and occasion every 4 seconds.
+- **UI:** paper background on every screen, black ink, Archivo Black headings, Space Mono labels, flat buttons (no plum outlines or hard shadows). When a pixel character is picked, the whole UI switches to Silkscreen with square corners and hard black shadows (`body.px` in `css/app.css`).
+- **Fix:** the pick screen's scroll handlers only react while the pick screen is open (a late scroll event could switch the character back to the first row after "Dance as …").
