@@ -88,3 +88,21 @@ The eight characters in the top row (same ids as before, so music, cards and pla
 
 - Pick screen: every style series (the `series` field in `config/characters.json`) is one full-screen page. Swipe sideways for characters, scroll down ("More styles") for the next series. Pages are built from the data, so a new series needs only characters with a new `series` value and a label `chars.row.<series>` in `config/theme.json`.
 - Share: the message is `share.text` + `publicUrl` (`config/theme.json`), e.g. "I sent you my moves with Drop-a-Dance https://drop-a-dance.vercel.app/". A hyperlinked word is not possible in plain share text; chat apps turn the URL into a link. If the browser can't share files, the video is downloaded and the message is copied to the clipboard.
+
+## v6.5 — 3D tracking experiment (opt-in, nothing changes by default)
+
+Defaults after the first real-camera test (it worked well): model `heavy`, 3D turn on. Options:
+
+- `?model=lite|full|heavy` — the default is now `heavy` (most accurate), which drops to `full` and then `lite` when a phone averages more than 70 ms / 55 ms per frame. The heavy file is downloaded from Google's CDN on first use.
+- 3D is now ON by default (`?3d=0` turns it off): the body-turn angle comes from the 3D world landmarks (metres) instead of the 2D landmarks' z. Same smoothing and dead-zone as before.
+- `&debug=1`: the green panel shows the model, ms/fps and a `turn` line with the mean ±std (last ~3 s) of the turn angle from both sources. Stand still, face the camera and compare the ± numbers: smaller is steadier.
+
+Compare with the old behaviour: `?model=lite&3d=0&debug=1`. Test: `node tests/world.test.mjs`.
+
+## v6.6 — new rows 10a and 10c, flat backgrounds, loading bar, shorter texts
+
+- **Row 1 = 10a** (the 7a "editorial wide-leg" cast, rebuilt to the brief): thinner arm tubes (22–40 px), long hair split into five strands that swing, glasses without glints. `python3 tools/vector/chars7a.py`. The previous 7a files are in `assets/characters-alt/7a/`.
+- **Row 2 = 10c** (the 5b cast as pixel sprites, id `<id>-px`, `"series": "pixel"`): a chibi rig (big head, short thick limbs) plus a pixel pass done by the engine (`cfg.pixel` in `src/vector.js`): the flat character is drawn small, every cell of a 37×52 grid takes the nearest colour of the character's own palette, gets three tones and a darker outline in its own colour. The grid is fixed in character space, so the sprite moves across it. `python3 tools/vector/chars10c.py`. The old gouache files are in `assets/characters-alt/6b/` (the engine still supports `cfg.gouache`).
+- **Flat backgrounds:** every card is one flat colour (10a: `assets/cards/<id>/`, 10c: `assets/cards/<id>-px/`), no decor shapes, no floating stars or grain; the page colour follows the card. Text on the cards is dark plum.
+- **Loading bar:** after "Allow camera" the studio shows a progress bar (script, then the real model download bytes, then model start). The model file is kept in memory, so a slower-phone fallback does not download again.
+- **Texts:** all explanatory strings in `config/theme.json` are shorter.

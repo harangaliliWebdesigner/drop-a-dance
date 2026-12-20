@@ -93,3 +93,10 @@ h1{white-space:pre-line;font-size:clamp(2.3rem,10.5vw,3.3rem);text-align:center;
 .more.off,.more[hidden],.dots[hidden]{display:none}
 .dots{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}.dots i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.35;transition:.2s}.dots i.on{opacity:1;transform:scale(1.3)}
 @media (prefers-reduced-motion:reduce){.more svg{animation:none}}
+
+/* v6.6: flat backgrounds everywhere (no floating circles, stars or notes), like the reference sheet */
+.scr::before{display:none}
+.fl{display:none!important}
+
+.ld{display:flex;flex-direction:column;gap:6px;width:100%;align-items:stretch;text-align:center;font:700 .85rem var(--ui)}.ld[hidden]{display:none}.ld .bar{height:20px}.ld .bar i{transition:width .2s}
+body::after{display:none}

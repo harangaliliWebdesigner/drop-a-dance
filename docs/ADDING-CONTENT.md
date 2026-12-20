@@ -13,7 +13,7 @@ Everything visual, musical and textual lives in `config/` and `assets/`. Code in
 The headline fonts are approximations of the supplied designs (Gveret Levin for the Ballerina, Rubik elsewhere). Change `font` in `card.json` to match the designer's fonts exactly (add the font to the Google Fonts link in `index.html`, or self-host it).
 
 ## Add or replace music
-Put an MP3 in `assets/music/` and point to it in `config/music.json`: `"<style>": {"file": "assets/music/<name>.mp3", "level": 1}`. The track loops with a crossfade of up to 1.2 s, so any length works; 30 to 60 s that loops well is ideal. Normalise to about -16 LUFS so all characters have similar volume. Without `file`, a style is generated procedurally (placeholders for Disco, Glam Rock, Reggae).
+Put an MP3 in `assets/music/` and point to it in `config/music.json`: `"<style>": {"file": "assets/music/<name>.mp3", "level": 1}`. The track loops with a crossfade of up to 1.2 s, so any length works; 30 to 60 s that loops well is ideal. Normalise to about -16 LUFS so all characters have similar volume. Without `file`, a style is generated procedurally. All eight styles now have a recording.
 
 ## Texts and look
 All UI strings, colours and fonts are in `config/theme.json`. `defaultLang` ("he" or "en") chooses which preset card text is shown first. `publicUrl` makes the brand line a link.

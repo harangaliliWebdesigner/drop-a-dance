@@ -14,44 +14,7 @@
  ],
  "layers": {
   "background": "background.svg",
-  "decor": [
-   {
-    "file": "decor-0-zig.svg",
-    "x": 903,
-    "y": 524,
-    "width": 125,
-    "z": "back",
-    "anim": {
-     "type": "float",
-     "amplitude": 12,
-     "speed": 0.7
-    }
-   },
-   {
-    "file": "decor-1-zig.svg",
-    "x": 34,
-    "y": 1001,
-    "width": 130,
-    "z": "back",
-    "anim": {
-     "type": "float",
-     "amplitude": 10,
-     "speed": 0.6
-    }
-   },
-   {
-    "file": "decor-2-star4.svg",
-    "x": 732,
-    "y": 148,
-    "width": 68,
-    "z": "back",
-    "anim": {
-     "type": "pulse",
-     "amplitude": 0.2,
-     "speed": 0.7
-    }
-   }
-  ]
+  "decor": []
  },
  "characterPlacement": {
   "x": 540,
@@ -84,7 +47,7 @@
     "weight": 800
    },
    "size": 170,
-   "color": "#FFD93B",
+   "color": "#2B1233",
    "align": "center",
    "rotate": -1,
    "stroke": "#E6307F",
@@ -110,7 +73,7 @@
     "weight": 800
    },
    "size": 70,
-   "color": "#FFFFFF",
+   "color": "#2B1233",
    "align": "center",
    "presetEn": "A year of full volume and celebrations!",
    "presetHe": "שנה של פול ווליום וחגיגות!"
@@ -119,7 +82,7 @@
  "brand": {
   "y": 1560,
   "size": 30,
-  "color": "#FFFFFF",
+  "color": "#2B1233",
   "opacity": 0.92
  },
  "defaults": {

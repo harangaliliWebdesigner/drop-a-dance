@@ -1,4 +1,4 @@
-"""7a "editorial wide-leg" characters: tiny head with a big hat or trailing hair, broad shoulders, thick tapering arms with mitten hands, huge flared trousers,
+"""10a (= 7a to the brief) "editorial wide-leg" characters: tiny head with a big hat or trailing hair, broad shoulders, thick tapering arms with mitten hands, huge flared trousers,
 flat fills, bold printed patterns (stripes, dots, check), skin in unreal colours, black ink only as a trouser seam and pocket.
 Ported from the Claude Design sheet (Characters.dc.html, turn 7, variant 7a / edFig). Run: python3 tools/vector/chars7a.py [id ...]
 Writes assets/characters/<id>/character.json (the first row of the pick screen). The previous 5b files are kept in assets/characters-alt/5b/."""
@@ -40,8 +40,8 @@ def build(id):
     if E["bottom"] in EDP: L.append(layer(E["bot"], EDP[E["bottom"]], a=0, b=(.78 if E["bottom"] == "crop" else 1), cap="s", sh=0, ol=0))
     if E.get("warm"): L.append(layer(E["warm"], 84, a=.62, b=.95, cap="f", sh=0, ol=0))
     c["legs"] = {"ol": 0, "round": 70, "layers": L}
-    A_ = [layer(sk, [[0, 72], [.5, 54], [1, 44]], cap="r", sh=0, ol=0)]
-    if E["sleeve"]: A_.append(layer(pat(), [[0, 82], [1, 56 if E["sleeve"] > .9 else 64]], a=0, b=E["sleeve"], cap="s", sh=0, ol=0))
+    A_ = [layer(sk, [[0, 40], [.5, 34], [1, 28]], cap="r", sh=0, ol=0)]  # 10a: arm tubes inside the brief (22-40 px)
+    if E["sleeve"]: A_.append(layer(pat(), [[0, 62], [1, 44 if E["sleeve"] > .9 else 50]], a=0, b=E["sleeve"], cap="s", sh=0, ol=0))
     c["arms"] = {"ol": 0, "round": 60, "layers": A_}
     c["hand"] = {"disc": {"r": 32, "off": 18, "thumb": {"len": 42, "w": 22, "ang": 70}, "lines": {"col": mixc(sk, "#000000", .28), "w": 5, "len": 22, "gap": 10}}}
     sh_ = {"type": E["foot"], "flat": True, "a": E["shoe"], "sole": E["shoe"], "legW": 48, "plain": True}
@@ -58,7 +58,9 @@ def build(id):
     if h == "afro": back = [ell((0, -.5), (1.95, 1.95), f=hair, w=0, par=-.1, lag=.55)]
     if h == "bun": back = [ell((0, -1.45), (.62, .62), f=hair, w=0, lag=.9)]
     if h == "buns2": back = [ell((-.95, -1.05), (.56, .56), f=hair, w=0, lag=1.0), ell((.95, -1.05), (.56, .56), f=hair, w=0, lag=1.0)]
-    if h == "long": back = [path([(-.6, -.9), (-1.7, -.3), (-2.7, 1.4), (-3.4, 3.5), (-2.3, 4.7), (-.8, 4.1), (.3, 2.6), (1.05, 1.0), (1.05, -.6), (0, -1.3)], f=hair, w=0, par=-.2, lag=.5)]
+    if h == "long":  # 10a: a short cap behind the head plus five separate strands that swing
+        back = [path([(-.9, -.9), (-1.15, .3), (1.05, .3), (1.0, -.7), (0, -1.3)], f=hair, w=0, par=-.2)]
+        for x in (-.7, -.35, 0, .35, .7): strands.append(sd(chaikin([(x, -.6), (x - 1.0, 1.2), (x - 2.0, 3.0), (x - 2.4, 4.3)], 2), [.7, .35], "back", stiff=4.5, damp=.94))
     if h == "pony": strands.append(sd(chaikin([(.5, -1.0), (1.6, -1.35), (2.6, -.8), (3.2, .5)], 2), [.95, .3], "back", stiff=4, damp=.95))
     if h == "tam":
         for x in (-.8, -.4, 0, .4, .8): strands.append(sd([(x, -.3), (x - .5, 1.5), (x - 1.2, 3.2)], [.36, .28], "back", stiff=5))
@@ -68,7 +70,7 @@ def build(id):
             path(tubepoly([(3.64, .55), (5.23, 1.05), (6.7, 1.55)], [[0, .41], [1, .09]]), f=sc, w=0, sm=0, par=.2, lag=.7)]
     if E.get("glasses"):
         g = E["glasses"]; front += [ell((-.4, 0), (.42, .42), f=g, w=0, par=1.0), ell((.44, 0), (.42, .42), f=g, w=0, par=1.0), ell((-.4, 0), (.3, .3), f="#111111", w=0, par=1.0), ell((.44, 0), (.3, .3), f="#111111", w=0, par=1.0),
-            ell((-.48, -.1), (.07, .07), f="#FFFFFF", w=0, par=1.0), ell((.36, -.1), (.07, .07), f="#FFFFFF", w=0, par=1.0), line([(-.02, 0), (.06, 0)], g, .08, par=1.0)]
+            line([(-.02, 0), (.06, 0)], g, .08, par=1.0)]
     if h in ("long", "bun", "buns2", "pony", "afro"):
         front.append(path([(-1.0, -.05), (-.98, -.75), (-.55, -1.2), (.15, -1.28), (.8, -1.0), (1.02, -.3), (.7, -.6), (0, -.72), (-.6, -.55)], f=hair, w=0, par=.5))
     if E.get("band"): front.append(path(tubepoly(chaikin([(-.98, -.5), (0, -.92), (.98, -.5)], 2), .26), f=E["band"], w=0, sm=0, par=.5))

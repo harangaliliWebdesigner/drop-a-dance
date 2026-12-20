@@ -14,32 +14,7 @@
  ],
  "layers": {
   "background": "background.svg",
-  "decor": [
-   {
-    "file": "decor-0-note.svg",
-    "x": 826,
-    "y": 399,
-    "width": 88,
-    "z": "back",
-    "anim": {
-     "type": "float",
-     "amplitude": 12,
-     "speed": 0.55
-    }
-   },
-   {
-    "file": "decor-1-note.svg",
-    "x": 164,
-    "y": 607,
-    "width": 68,
-    "z": "back",
-    "anim": {
-     "type": "float",
-     "amplitude": 10,
-     "speed": 0.7
-    }
-   }
-  ]
+  "decor": []
  },
  "characterPlacement": {
   "x": 540,
@@ -72,7 +47,7 @@
     "weight": 800
    },
    "size": 170,
-   "color": "#F8E7CB",
+   "color": "#2B1233",
    "align": "center",
    "rotate": 0,
    "stroke": "#5A2C1C",
@@ -93,7 +68,7 @@
     "weight": 800
    },
    "size": 70,
-   "color": "#F8E7CB",
+   "color": "#2B1233",
    "align": "center",
    "presetEn": "Truly and your way.",
    "presetHe": "הכי אמיתי ובדרך שלך!"
@@ -102,7 +77,7 @@
  "brand": {
   "y": 1560,
   "size": 30,
-  "color": "#F8E7CB",
+  "color": "#2B1233",
   "opacity": 0.92
  },
  "defaults": {

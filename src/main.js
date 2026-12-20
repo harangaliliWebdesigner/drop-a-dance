@@ -98,7 +98,7 @@ $("bShLater").onclick = closeSheet; $("sheetBg").onclick = e => { if (e.target =
 async function enterStudio() {
   if (locked(ST.char)) { show("chars"); openSheet(ST.char, "character"); return; }
   Object.assign(st, { camOn: false, demo: false, L: null, lost: 99, nrm: {}, counting: false, sess: null, out: null, lastDet: 0, demoT0: 0, filter: new PoseFilter({ mode: Q.get("filter") === "ema" ? "ema" : "fusion" }) }); $("camBox").classList.remove("off"); studioS = null; $("cam").srcObject = null;
-  txt("iH", "studio.intro"); $("iP").textContent = ""; txt("iPriv", "studio.privacy"); $("iErr").textContent = ""; txt("bAllow", "studio.allow"); txt("bDemo", "studio.demo"); $("intro").style.display = "flex"; $("camBox").style.display = "none"; $("pill").textContent = "";
+  txt("iH", "studio.intro"); $("iP").textContent = ""; txt("iPriv", "studio.privacy"); $("iErr").textContent = ""; $("ld").hidden = true; txt("bAllow", "studio.allow"); txt("bDemo", "studio.demo"); $("intro").style.display = "flex"; $("camBox").style.display = "none"; $("pill").textContent = "";
   $("iH").textContent = STR["studio.intro"]; buildDurs(); setStartBtn(); $("tTime").textContent = fmt(ST.dur / FAST); mute(false, true);
   const S = await mkScene(ST.char.card, ST.char, { brand: false, mode: "studio" }); if (screen === "studio") studioS = S; closeCam();
 }
@@ -109,11 +109,13 @@ function buildDurs() {
 function setStartBtn() { const b = $("bStart"); b.textContent = st.sess ? STR["studio.stop"] : STR["studio.start"]; b.disabled = !(st.camOn || st.demo) && !st.sess; }
 function leaveStudio() { cancelCount(); st.sess = null; stopCamera($("cam")); st.camOn = false; player.stop(); }
 $("bBackStudio").onclick = () => show("chars"); $("bDemo").onclick = () => { st.demo = true; st.demoT0 = performance.now(); $("intro").style.display = "none"; setStartBtn(); };
+const ldSet = p => { const v = Math.max(0, Math.min(1, p)); $("ldFill").style.width = (v * 100).toFixed(0) + "%"; $("ldTxt").textContent = STR["studio.loading"] + " " + (v * 100).toFixed(0) + "%"; };
 $("bAllow").onclick = async () => {
-  $("iErr").textContent = ""; try { await startCamera($("cam")); } catch (e) { $("iErr").textContent = e.name === "NotFoundError" ? "No camera found. You can still try demo moves." : "Camera access was blocked. You can still try demo moves."; return; }
-  trackEvent("camera_permission_granted"); $("iErr").textContent = "Loading body tracking…";
-  try { await loadModel(T.poseModel); } catch (e) { stopCamera($("cam")); $("iErr").textContent = "Couldn’t load body tracking (check your connection). Try demo moves."; return; }
-  st.camOn = true; st.filter = new PoseFilter({ mode: Q.get("filter") === "ema" ? "ema" : "fusion", turn: T.tracking && T.tracking.turn }); FACE.reset(); FACE.init().catch(() => {}); st.lastDet = performance.now(); $("iErr").textContent = ""; $("intro").style.display = "none"; $("camBox").style.display = "block"; setStartBtn();
+  $("iErr").textContent = ""; try { await startCamera($("cam")); } catch (e) { $("iErr").textContent = e.name === "NotFoundError" ? "No camera found. Try demo moves." : "Camera blocked. Allow it in your browser, or try demo moves."; return; }
+  trackEvent("camera_permission_granted"); $("iErr").textContent = ""; $("ld").hidden = false; ldSet(0);
+  try { await loadModel(T.poseModel, ldSet); } catch (e) { stopCamera($("cam")); $("ld").hidden = true; $("iErr").textContent = "Couldn’t load tracking. Check your connection or try demo moves."; return; }
+  $("ld").hidden = true;
+  st.camOn = true; st.filter = new PoseFilter({ mode: Q.get("filter") === "ema" ? "ema" : "fusion", turn: T.tracking && T.tracking.turn, world: Q.get("3d") !== "0" }); FACE.reset(); FACE.init().catch(() => {}); st.lastDet = performance.now(); $("iErr").textContent = ""; $("intro").style.display = "none"; $("camBox").style.display = "block"; setStartBtn();
 };
 $("bCamHide").onclick = e => { const b = $("bCamHide"), off = !b.dataset.off; b.dataset.off = off ? "1" : ""; b.querySelector("use").setAttribute("href", off ? "#i-eyeoff" : "#i-eye"); $("camBox").classList.toggle("off", off); }; // hide visually only: a display:none video can stop delivering frames (Safari)
 function mute(m, silent) { player.setMuted(m); $("bMute").querySelector("use").setAttribute("href", m ? "#i-mute" : "#i-sound"); $("bMute").dataset.m = m ? "1" : ""; }
@@ -132,7 +134,7 @@ function studioTick(ts) {
   if (st.camOn) {
     if (cam.videoWidth) aspect = cam.videoWidth / cam.videoHeight;
     st.filter.extras = FACE.state; const d = detect(cam, ts); if (d) { const lm = d.lm, ok = i => lm && lm[i] && (lm[i].visibility ?? 1) > .4; st.wr = { L: ok(15) ? { x: lm[15].x, y: lm[15].y } : null, R: ok(16) ? { x: lm[16].x, y: lm[16].y } : null }; }
-    FACE.tick(cam, ts, st.wr || { L: null, R: null }); if (d) { st.lastDet = ts; st.out = st.filter.update(d.lm, ts, aspect); if (DEBUG) debugDraw(d); } else if (!st.out || ts - st.lastDet > 700) { st.out = st.filter.update(null, ts, aspect); st.lastDet = ts - 400; }
+    FACE.tick(cam, ts, st.wr || { L: null, R: null }); if (d) { st.lastDet = ts; st.out = st.filter.update(d.lm, ts, aspect, d.wl); if (DEBUG) debugDraw(d); } else if (!st.out || ts - st.lastDet > 700) { st.out = st.filter.update(null, ts, aspect); st.lastDet = ts - 400; }
     L = st.out.L; okNow = st.out.state !== "lost"; status = st.out.state === "good" ? STR["studio.body"] : st.out.state === "upper" ? STR["studio.upper"] : STR["studio.noBody"];
   } else if (st.demo) { L = demoDance(t, Math.min(1, (ts - st.demoT0) / 1500)); status = STR["studio.demoMode"]; }
   else L = idle(t, 0);
@@ -144,7 +146,8 @@ function studioTick(ts) {
   if (DEBUG) debugText();
 }
 function debugText() { let el = $("dbg"); if (!el) { el = document.createElement("pre"); el.id = "dbg"; el.style.cssText = "position:fixed;top:4px;left:4px;z-index:90;margin:0;padding:4px 6px;font:11px monospace;background:rgba(0,0,0,.7);color:#7CFF7C;pointer-events:none;white-space:pre"; document.body.append(el); }
-  const o = st.out; el.textContent = `state ${o ? o.state : "-"}  shoulders ${o ? o.vs.toFixed(2) : "-"}  hips ${o ? o.hv.toFixed(2) : "-"}\nface ${FACE.info.status} ${FACE.info.faceMs.toFixed(0)}/${FACE.info.handMs.toFixed(0)} ms  jaw ${FACE.state.jaw.toFixed(2)} g ${FACE.state.gL},${FACE.state.gR}\nmodel ${trkStats.variant}/${trkStats.delegate}  ${trkStats.ms.toFixed(0)} ms  ${trkStats.fps.toFixed(0)} fps  errors ${trkStats.errors}  frame ${(window.__frameMs||0).toFixed(1)} ms`; }
+  const o = st.out; el.textContent = `state ${o ? o.state : "-"}  shoulders ${o ? o.vs.toFixed(2) : "-"}  hips ${o ? o.hv.toFixed(2) : "-"}\nface ${FACE.info.status} ${FACE.info.faceMs.toFixed(0)}/${FACE.info.handMs.toFixed(0)} ms  jaw ${FACE.state.jaw.toFixed(2)} g ${FACE.state.gL},${FACE.state.gR}\nmodel ${trkStats.variant}/${trkStats.delegate}  ${trkStats.ms.toFixed(0)} ms  ${trkStats.fps.toFixed(0)} fps  errors ${trkStats.errors}  frame ${(window.__frameMs||0).toFixed(1)} ms` + turnLine(); }
+function turnLine() { const c = st.filter && st.filter.cmpStats && st.filter.cmpStats(); if (!c) return ""; const f = x => x ? `${(x.mean * 57.3).toFixed(0)}° ±${(x.std * 57.3).toFixed(1)}` : "-"; return `\nturn  2D+z ${f(c.N)}   world ${f(c.W)}   using ${Q.get("3d") !== "0" ? "world" : "2D+z"}`; }
 function debugDraw(d) { let c = $("cDbg"); if (!c) { c = document.createElement("canvas"); c.id = "cDbg"; c.width = 120; c.height = 160; c.style.cssText = "position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1);pointer-events:none"; $("camBox").append(c); } const x = c.getContext("2d"); x.clearRect(0, 0, 120, 160); if (!d.lm) return; d.lm.forEach((p, i) => { x.fillStyle = (p.visibility ?? 1) > .5 ? "#0f0" : (p.visibility ?? 1) > .25 ? "#fc0" : "#f33"; x.fillRect(p.x * 120 - 1.5, p.y * 160 - 1.5, 3, 3); }); }
 // Camera window for the greeting: small JPEG snapshots of the camera, kept in memory on this device only while you are on the dance/greeting screens.
 // Nothing is uploaded. They only end up in the video if the user switches "Camera window" on.
@@ -282,13 +285,13 @@ async function runExport(withText) {
 function showResult() {
   const v = $("rv"), r = ST.result; if (v.src) URL.revokeObjectURL(v.src); v.src = URL.createObjectURL(r.blob); v.play().catch(() => {}); show("result");
   txt("rsT", "res.title"); txt("bShare", "res.share"); txt("bDl", "res.dl"); txt("bEdit", "res.edit"); txt("bAgain2", "res.again");
-  const notes = []; if (r.ext !== "mp4") notes.push(STR["res.webm"]); if (ST.music && !r.audio) notes.push("This browser couldn’t add the music to the video file, so it has no sound."); $("rsMsg").textContent = notes.join(" ");
+  const notes = []; if (r.ext !== "mp4") notes.push(STR["res.webm"]); if (ST.music && !r.audio) notes.push("This browser couldn’t add the music, so the video has no sound."); $("rsMsg").textContent = notes.join(" ");
 }
 const fileOf = () => new File([ST.result.blob], `drop-a-dance-${ST.char.id}.${ST.result.ext}`, { type: ST.result.blob.type });
 const shareText = () => T.share.text + (T.publicUrl ? " " + T.publicUrl : ""); // the link is added as soon as publicUrl is set in config/theme.json
 function download() { const a = document.createElement("a"); a.href = URL.createObjectURL(ST.result.blob); a.download = fileOf().name; document.body.append(a); a.click(); a.remove(); trackEvent("video_downloaded"); }
 $("bDl").onclick = download;
-$("bShare").onclick = async () => { trackEvent("share_initiated"); const f = fileOf(); try { if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], text: shareText() }); else { download(); try { await navigator.clipboard.writeText(shareText()); } catch (e) {} $("rsMsg").textContent = "Sharing files isn’t supported here, so the video was downloaded and the message (with the link) was copied. Paste it when you send the video from your gallery."; } } catch (e) { if (e.name !== "AbortError") $("rsMsg").textContent = "Couldn’t open sharing. Try Download."; } };
+$("bShare").onclick = async () => { trackEvent("share_initiated"); const f = fileOf(); try { if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], text: shareText() }); else { download(); try { await navigator.clipboard.writeText(shareText()); } catch (e) {} $("rsMsg").textContent = "Sharing isn’t supported here. The video was downloaded and the message copied. Paste it when you send the video."; } } catch (e) { if (e.name !== "AbortError") $("rsMsg").textContent = "Couldn’t open sharing. Try Download."; } };
 $("bEdit").onclick = () => show(ST.result && ST.result.withText ? "editor" : "hl"); $("bAgain2").onclick = () => { trackEvent("dance_again_clicked"); show("studio"); };
 
 /* ---------- loop & boot ---------- */

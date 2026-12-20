@@ -35,3 +35,9 @@ Tests: `node tests/tracker.test.mjs` and `node tests/rig.test.mjs`.
 - **Character size.** The studio uses `studioPlacement` in each `card.json` so the character fills most of the frame.
 - **Camera window.** While dancing, a tiny 144x192 JPEG snapshot is kept in memory at 12 fps (`camWindow` in `config/theme.json`). It is only drawn into the highlight/card/export if the user turns "Camera window" on.
 - Tests: `node tests/tracker.test.mjs` includes a still person (legs must not drift) and a swaying person with hidden legs (feet must alternate).
+
+## v6.5: heavy model + 3D body turn (default)
+- **Model.** `config/theme.json` → `poseModel.preferred` is now `heavy` (MediaPipe Pose Landmarker heavy, downloaded from Google's CDN on first use). A phone that averages more than 70 ms per frame drops to `full`, and one above 55 ms drops to `lite`. `?model=lite|full|heavy` forces one.
+- **3D turn.** `PoseFilter` gets the world landmarks (metres, origin at the hips) from `detect()` and measures the shoulder-line rotation from them (`phiW`), instead of from the normalized z (`phiN`). Everything else (dead-zone, gain, smoothing, agreement with the apparent shoulder width) is unchanged. If the model returns no world data, it falls back to `phiN`. `?3d=0` switches it off.
+- **Compare.** With `?debug=1` the green panel shows `turn 2D+z … world …`: mean and standard deviation (last ~3 s) of the angle from both sources.
+- Test: `node tests/world.test.mjs`.

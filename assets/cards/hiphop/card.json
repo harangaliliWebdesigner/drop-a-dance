@@ -14,32 +14,7 @@
  ],
  "layers": {
   "background": "background.svg",
-  "decor": [
-   {
-    "file": "decor-0-arcs.svg",
-    "x": 1111,
-    "y": 418,
-    "width": 78,
-    "z": "front",
-    "anim": {
-     "type": "pulse",
-     "amplitude": 0.1,
-     "speed": 1.0
-    }
-   },
-   {
-    "file": "decor-1-arcs.svg",
-    "x": 1124,
-    "y": 807,
-    "width": 73,
-    "z": "front",
-    "anim": {
-     "type": "pulse",
-     "amplitude": 0.1,
-     "speed": 1.2
-    }
-   }
-  ]
+  "decor": []
  },
  "characterPlacement": {
   "x": 540,
@@ -72,7 +47,7 @@
     "weight": 800
    },
    "size": 170,
-   "color": "#FFF8E6",
+   "color": "#2B1233",
    "align": "center",
    "rotate": 0,
    "stroke": "#11163A",
@@ -93,7 +68,7 @@
     "weight": 800
    },
    "size": 70,
-   "color": "#FFF8E6",
+   "color": "#2B1233",
    "align": "center",
    "presetEn": "A strong day full of style and beat!",
    "presetHe": "יום חזק מלא בסטייל וביט!"
@@ -102,7 +77,7 @@
  "brand": {
   "y": 1560,
   "size": 30,
-  "color": "#FFF8E6",
+  "color": "#2B1233",
   "opacity": 0.92
  },
  "defaults": {

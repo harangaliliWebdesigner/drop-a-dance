@@ -47,4 +47,11 @@ skirts: [ {t, n, len, fan, f, petals, pet, folds, swing, bob, sway, legPush, fol
 * Keep limbs as **tubes** (sleeves, pants, boots shafts are layers), do not draw rigid pieces on top of them.
 * Put long hair, tails, ribbons in `strands`/`skirts`, never in the torso.
 * Keep faces simple: the face reads head turns through `par`, so stack features from the face outward.
-* Widths: arms 22–34 px, legs 26–90 px, torso half-width 50–80 px. Wider than that and the tubes start to look like blobs when they stretch.
+* Widths: arms 22–40 px, legs 26–90 px, torso half-width 50–80 px. Wider than that and the tubes start to look like blobs when they stretch.
+
+## Pixel pass (`"pixel"` in character.json, used by row 2 / 10c)
+Optional. The character is drawn flat to a small offscreen canvas, then every cell of a `cols × rows` grid takes the nearest colour of `pal`, gets a shade/light tone and a darker outline, and the result is scaled up without smoothing.
+```
+"pixel": { "cell":24.2424, "x":51, "y":220, "cols":37, "rows":52, "ss":4, "ink":0.18, "pal":["#111111", ...character colours] }
+```
+`x,y` is the top-left of the grid in character space, `cell` the cell size, `ss` the samples per cell, `ink` the share of ink samples that makes a cell ink. The first palette colour is the ink. Face options for the dot face: `ry` (vertical eye radius) and `noNose`. Generator: `python3 tools/vector/chars10c.py`. Details smaller than one cell disappear.

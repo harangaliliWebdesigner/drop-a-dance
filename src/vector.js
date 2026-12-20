@@ -302,13 +302,13 @@ function drawFace(ctx, cfg, F, look, pitch, st, t) {
   const f = cfg.head.face || {}, ink = cfg.ink || INK, sk = cfg.skin, px = look * .32, py = pitch * .12, sq = 1 - .08 * Math.abs(look);
   if (f.dot) { // editorial face: dot eyes, one nose line, a filled smile
     const dk = f.ink || "#111", ex2 = f.dx ?? .36, ey2 = (f.y ?? -.04) + py, r = f.r ?? .1;
-    ctx.fillStyle = dk; if (!f.noEyes) for (const k of [-1, 1]) { const b = k < 0 ? F.bl : F.br; ctx.beginPath(); ctx.ellipse((k * ex2 + px) * sq, ey2, r, Math.max(.015, r * (1 - .92 * b)), 0, 0, 7); ctx.fill(); }
+    ctx.fillStyle = dk; if (!f.noEyes) for (const k of [-1, 1]) { const b = k < 0 ? F.bl : F.br; ctx.beginPath(); ctx.ellipse((k * ex2 + px) * sq, ey2, r, Math.max(.015, (f.ry ?? r) * (1 - .92 * b)), 0, 0, 7); ctx.fill(); }
     if (f.stroke) { // gouache face: dot eyes + a single ink smile
       const mw = (f.mw ?? .3) * (1 + .2 * F.smile), my = (f.my ?? .46) + py, dep = .1 + F.smile * .2 + F.open * .3; ctx.strokeStyle = dk; ctx.lineWidth = f.lw ?? .085; ctx.lineCap = "round"; ctx.beginPath(); const sx = (f.sx ?? 0) + px * sq; ctx.moveTo(sx - mw, my); ctx.quadraticCurveTo(sx, my + dep * 2, sx + mw, my); ctx.stroke();
       if (F.open > .25) { ctx.fillStyle = dk; ctx.beginPath(); ctx.moveTo(sx - mw, my); ctx.quadraticCurveTo(sx, my + dep * 2, sx + mw, my); ctx.closePath(); ctx.fill(); }
       return;
     }
-    ctx.strokeStyle = dk; ctx.lineWidth = .07; ctx.lineCap = ctx.lineJoin = "round"; ctx.beginPath(); ctx.moveTo(px * sq + .04, ey2 + .02 + py * 0); ctx.lineTo(px * sq - .07, ey2 + .34); ctx.lineTo(px * sq + .13, ey2 + .36); ctx.stroke();
+    if (!f.noNose) { ctx.strokeStyle = dk; ctx.lineWidth = .07; ctx.lineCap = ctx.lineJoin = "round"; ctx.beginPath(); ctx.moveTo(px * sq + .04, ey2 + .02 + py * 0); ctx.lineTo(px * sq - .07, ey2 + .34); ctx.lineTo(px * sq + .13, ey2 + .36); ctx.stroke(); }
     const mw = .26 * (1 + .2 * F.smile), my = .5 + py, dep = .08 + F.smile * .16 + F.open * .36; ctx.beginPath(); ctx.moveTo(px * sq - mw, my); ctx.quadraticCurveTo(px * sq, my + dep * 2, px * sq + mw, my); ctx.closePath(); ctx.fillStyle = f.mouth || "#E8177D"; ctx.fill();
     return;
   }
@@ -346,7 +346,7 @@ const HEAD = [[0, -1], [.5, -.92], [.86, -.62], [.98, -.1], [.88, .38], [.58, .8
 export function drawVector(ctx0, rig, L, aspect, norm, t = 0) {
   const cfg = rig.cfg; FLAT = !!cfg.flat;
   if (!cfg._pat) { cfg._pat = 1; resolvePatterns(cfg, ctx0); }
-  const GQ = cfg.gouache && GLOW ? gouacheBegin(ctx0) : null, inkOps = []; let ctx = GQ ? GQ.ctx : ctx0; const aux = auxOf(L), dyn = rig._dyn || (rig._dyn = {}), ink = cfg.ink || INK, S = solveVector(cfg, L, aspect, norm, aux, dyn, t);
+  const GQ = cfg.gouache && GLOW ? gouacheBegin(ctx0) : null, inkOps = []; const PQ = cfg.pixel ? pixelBegin(cfg.pixel) : null; let ctx = GQ ? GQ.ctx : PQ || ctx0; const aux = auxOf(L), dyn = rig._dyn || (rig._dyn = {}), ink = cfg.ink || INK, S = solveVector(cfg, L, aspect, norm, aux, dyn, t);
   stepDyn(dyn, S, t);
   const HF = headFrame(S), look = cl(aux.yaw * .8 + aux.turn * .35, -1, 1), pitch = cl(aux.pitch, -1, 1), Rr = S.head.r, F = faceState(aux, S, t, cfg);
   const lag = springs(dyn, "lag", { x: S.head.c.x, y: S.head.c.y }, dyn.dt, 70, 6).v, lagOff = k => { const d = HF.inv({ x: S.head.c.x + (lag.x - S.head.c.x) * k, y: S.head.c.y + (lag.y - S.head.c.y) * k }); return d; };
@@ -403,6 +403,7 @@ export function drawVector(ctx0, rig, L, aspect, norm, t = 0) {
   if (cfg.headLast) { drawArmsPart(); drawHeadPart(); } else { drawHeadPart(); drawArmsPart(); }
   headShapes(hd.top || []);
   if (GQ) gouacheEnd(GQ, ctx0, cfg.gouache);
+  if (PQ) pixelEnd(ctx0, cfg.pixel);
   if (cfg.edLines) edLines(ctx0, S, cfg.edLines);
   if (cfg.gouache) { if (cfg.gouache.lines) gouacheLines(ctx0, S, cfg.gouache, aux); for (const f of inkOps) f(ctx0); }
 }
@@ -494,4 +495,41 @@ function edLines(c, S, o) {
   if (o.seam) { const l = S.leg.R, [a, b] = o.seam; c.beginPath(); for (let i = 0; i <= 12; i++) { const t = a + (b - a) * i / 12, u = 1 - t, x = u * u * l.root.x + 2 * u * t * l.p1.x + t * t * l.p2.x, y = u * u * l.root.y + 2 * u * t * l.p1.y + t * t * l.p2.y; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
   if (o.pocket) { const p = S.Q(.3, .3), q = S.Q(.1, .64); c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke(); }
   c.restore();
+}
+
+// ---------------------------------------------------------------- pixel (10c): the flat character is drawn small, every cell of a coarse grid takes the nearest colour of the
+// character's own palette (ink wins when a cell is at least 18% ink), gets 3 tones (shade on the lower/right edge, light on the upper/left edge) and a darker
+// outline in its own colour around the silhouette. The grid is fixed in character space (like a sprite sheet), so the character moves across it.
+const PXM = new Map(); let PXS = null;
+const mixHex = (a, b, t) => { const x = hexRGB(a), y = hexRGB(b); return x.map((c, i) => Math.round(c + (y[i] - c) * t)); };
+function pixelTones(o) {
+  if (o._tn) return o._tn;
+  return o._tn = o.pal.map((h, i) => i === 0 ? { base: hexRGB(h), shade: hexRGB("#120C16"), light: [46, 36, 54], line: [0, 0, 0], ref: hexRGB(h) } : { base: hexRGB(h), shade: mixHex(h, "#3A1446", .36), light: mixHex(h, "#FFF4C2", .34), line: mixHex(h, "#1A0A1E", .62), ref: hexRGB(h) });
+}
+function pixelBegin(o) {
+  const ss = o.ss || 4, W = o.cols * ss, H = o.rows * ss, key = W + "x" + H + "/" + o.pal.length; let P = PXM.get(key);
+  if (!P) { P = { cv: mkCanvas(W, H), tiny: mkCanvas(o.cols, o.rows), W, H, near: new Map(), cell: new Int16Array(o.cols * o.rows), cnt: new Int32Array(o.pal.length) }; P.g = P.cv.getContext("2d", { willReadFrequently: true }); P.tc = P.tiny.getContext("2d"); P.img = P.tc.createImageData(o.cols, o.rows); PXM.set(key, P); }
+  PXS = P; const g = P.g, s = ss / o.cell; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; g.clearRect(0, 0, W, H); g.setTransform(s, 0, 0, s, -o.x * s, -o.y * s);
+  return g;
+}
+function pixelEnd(ctx0, o) {
+  const P = PXS, { cols, rows } = o, ss = o.ss || 4, W = P.W, d = P.g.getImageData(0, 0, W, P.H).data, T = pixelTones(o), n = T.length, near = P.near, g = P.cell, cnt = P.cnt, half = ss * ss / 2, inkMin = ss * ss * (o.ink ?? .18);
+  g.fill(-1);
+  for (let cy = 0; cy < rows; cy++) for (let cx = 0; cx < cols; cx++) {
+    cnt.fill(0); let op = 0;
+    for (let sy = 0; sy < ss; sy++) { let i = ((cy * ss + sy) * W + cx * ss) * 4; for (let sx = 0; sx < ss; sx++, i += 4) {
+      if (d[i + 3] < 128) continue; op++; const c = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2]; let j = near.get(c);
+      if (j === undefined) { let best = 1e9; j = 0; for (let q = 0; q < n; q++) { const p = T[q].ref, e = (p[0] - d[i]) ** 2 + (p[1] - d[i + 1]) ** 2 + (p[2] - d[i + 2]) ** 2; if (e < best) { best = e; j = q; } } if (near.size > 6000) near.clear(); near.set(c, j); }
+      cnt[j]++; } }
+    if (op < half) continue; let j = 0; if (cnt[0] < inkMin) { let m = -1; for (let q = 1; q < n; q++) if (cnt[q] > m) { m = cnt[q]; j = q; } } g[cy * cols + cx] = j;
+  }
+  const o2 = P.img.data; o2.fill(0); const at = (x, y) => x < 0 || y < 0 || x >= cols || y >= rows ? -1 : g[y * cols + x], put = (x, y, c) => { const i = (y * cols + x) * 4; o2[i] = c[0]; o2[i + 1] = c[1]; o2[i + 2] = c[2]; o2[i + 3] = 255; };
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    const j = g[y * cols + x];
+    if (j < 0) { for (const [dx, dy] of [[0, -1], [-1, 0], [1, 0], [0, 1]]) { const q = at(x + dx, y + dy); if (q >= 0) { put(x, y, T[q].line); break; } } continue; }
+    const t = T[j]; let c = t.base;
+    if (j) { const up = at(x, y - 1) === j, dn = at(x, y + 1) === j, lf = at(x - 1, y) === j, rt = at(x + 1, y) === j; if ((!rt && lf) || (!dn && up)) c = t.shade; else if ((!up && dn) || (!lf && rt)) c = t.light; }
+    put(x, y, c);
+  }
+  P.tc.putImageData(P.img, 0, 0); ctx0.save(); ctx0.imageSmoothingEnabled = false; ctx0.drawImage(P.tiny, 0, 0, cols, rows, o.x, o.y, cols * o.cell, rows * o.cell); ctx0.restore();
 }

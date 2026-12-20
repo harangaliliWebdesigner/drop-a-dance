@@ -1,6 +1,6 @@
 // Run: node tests/vector.test.mjs   (solver of the vector "direct drive" engine; drawing is covered by the browser e2e)
 import { readFileSync, readdirSync } from "node:fs"; import { solveVector } from "../src/vector.js"; import { auxOf } from "../src/puppet.js"; import { idle, synth } from "../src/pose.js";
-const base8 = ["ballerina", "disco", "hiphop", "clubber", "grunge", "glamrock", "pop80", "reggae"], ids = [...base8, ...base8.map(i => i + "-g")], // second series: 6b gouache
+const base8 = ["ballerina", "disco", "hiphop", "clubber", "grunge", "glamrock", "pop80", "reggae"], ids = [...base8, ...base8.map(i => i + "-px")], // second series: 10c pixel sprites
    norm = { ref: { x: .28125, y: .58 }, torso: .26 }, A = .5625;
 const cfgs = Object.fromEntries(ids.map(id => [id, JSON.parse(readFileSync(new URL(`../assets/characters/${id}/character.json`, import.meta.url)))]));
 let fails = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fails++; };

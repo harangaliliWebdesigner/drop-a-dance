@@ -17,7 +17,8 @@ class OneEuro {
 export class PoseFilter {
   constructor(o = {}) { this.o = { minVis: .3, mode: "fusion", ...o }; this.filters = {}; this.geom = null; this.last = null; this.t0 = null; this.lostS = 0; this.state = "lost"; this.dyn = { B: null, amp: 0, pW: null, vW: 0, sig: 0, act: 0 }; this.ax = { yaw: 0, pitch: 0, turn: 0, pony: 0, ponyV: 0, hx: null, hv: 0, ha: 0, pB: null, rMax: 0, zs: 0 }; this.extras = null; }
   // lm: array of 33 {x,y,visibility} in normalized image coordinates (raw, not mirrored) or null. t in ms. aspect = video width / height.
-  update(lm, t, aspect = .5625) {
+  update(lm, t, aspect = .5625, wl = null) {
+    this.wl = wl && wl.length > 12 ? wl : null;
     const dt = this.t0 == null ? 1 / 30 : clamp((t - this.t0) / 1000, .005, .25); this.t0 = t;
     const g = lm && lm.length > 24 ? this._geometry(lm, aspect) : null; let pts, state;
     if (g) { this.lostS = 0; this.geom = g; this._dynamics(g, lm, aspect, dt); pts = this._compose(g, lm, aspect); state = g.vs >= .5 && g.hv >= .5 ? "good" : "upper"; }
@@ -28,6 +29,9 @@ export class PoseFilter {
     const L = {}; for (const i of IDX) { const p = pts[i], k = this.filters[i] || (this.filters[i] = { x: new OneEuro(), y: new OneEuro(), px: null, py: null }); if (this.o.mode === "ema") { k.px = k.px == null ? p.x : k.px * .5 + p.x * .5; k.py = k.py == null ? p.y : k.py * .5 + p.y * .5; L[i] = { x: k.px, y: k.py }; continue; } L[i] = { x: clamp(k.x.f(p.x, dt), -.5, 1.5), y: clamp(k.y.f(p.y, dt), -.5, 1.8) }; }
     this._aux(lm, aspect, dt, g, L); this.last = L; this.state = state; return { L, state, vs: g ? g.vs : 0, hv: g ? g.hv : 0 };
   }
+  // Debug: rolling mean/std (last ~90 frames) of the body-turn angle from the 2D+z landmarks (N) and from the world landmarks (W), to compare their steadiness.
+  _cmp(n, w) { const c = this.cmp || (this.cmp = { N: [], W: [] }); c.N.push(n); if (c.N.length > 90) c.N.shift(); if (w != null) { c.W.push(w); if (c.W.length > 90) c.W.shift(); } }
+  cmpStats() { const f = a => { if (a.length < 5) return null; const m = a.reduce((p, q) => p + q, 0) / a.length; return { mean: m, std: Math.sqrt(a.reduce((p, q) => p + (q - m) ** 2, 0) / a.length) }; }; return this.cmp ? { N: f(this.cmp.N), W: f(this.cmp.W) } : null; }
   // Extra channels for the puppet: head yaw/pitch, body turn, ponytail spring, plus gesture/mouth/eyes handed in by face.js (this.extras).
   // Stored in the pose as synthetic landmarks 100..104 (see pose.js AUX).
   _aux(lm, aspect, dt, g, L) {
@@ -41,7 +45,11 @@ export class PoseFilter {
       if (ys.length) yawT = dz(cl(ys.reduce((p, c) => p + c, 0) / ys.length, -1.2, 1.2), T.yawDead ?? .12);
       if (eyeD > 1e-4) { const rho = (n.y - eyeY) / eyeD; a.pB = a.pB == null ? rho : lp(a.pB, rho, 5); pitchT = cl((rho - a.pB) / .55, -1, 1); }
       // body turn: shoulder depth difference (distance independent, sign included) backed up by the apparent shoulder width
-      const l = U(11), r = U(12), w = Math.hypot(r.x - l.x, r.y - l.y), dzv = (r.z - l.z) * aspect, phiZ = Math.atan2(dzv, w);
+      const l = U(11), r = U(12), w = Math.hypot(r.x - l.x, r.y - l.y), dzv = (r.z - l.z) * aspect, phiN = Math.atan2(dzv, w);
+      // 3D experiment (?3d=1): the same angle from the metric world landmarks (metres, no camera-perspective scaling); x mirrored like U()
+      const wl = this.wl, W = i => ({ x: -wl[i].x, y: wl[i].y, z: wl[i].z }); let phiW = null;
+      if (wl && wl[11] && wl[12]) { const a1 = W(11), b1 = W(12); phiW = Math.atan2(b1.z - a1.z, Math.hypot(b1.x - a1.x, b1.y - a1.y)); }
+      const phiZ = this.o.world && phiW != null ? phiW : phiN; this._cmp(phiN, phiW);
       a.zs = lp(a.zs, phiZ, .15); const ref = Math.hypot(n.x - (l.x + r.x) / 2, n.y - (l.y + r.y) / 2) || 1, rr = w / ref; a.rMax = Math.max(rr, a.rMax * Math.exp(-dt / 30));
       const agree = .5 + .5 * sstep(1 - rr / a.rMax, 0, .14); turnT = cl(dz(a.zs / (T.maxRad || .9), T.dead ?? .14) * agree * (T.gain ?? 1.4), -1, 1);
     }

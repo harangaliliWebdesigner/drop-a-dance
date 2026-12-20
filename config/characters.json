@@ -11,7 +11,7 @@
    "rig": "assets/characters/ballerina/",
    "palette": {
     "accent": "#F27BA6",
-    "bg": "#C7E4F0"
+    "bg": "#BFE3F5"
    }
   },
   {
@@ -25,7 +25,7 @@
    "rig": "assets/characters/disco/",
    "palette": {
     "accent": "#DE1376",
-    "bg": "#F5B817"
+    "bg": "#FFA8C0"
    }
   },
   {
@@ -39,7 +39,7 @@
    "rig": "assets/characters/hiphop/",
    "palette": {
     "accent": "#1B5EF1",
-    "bg": "#EFB01E"
+    "bg": "#B9E2F5"
    }
   },
   {
@@ -53,7 +53,7 @@
    "rig": "assets/characters/clubber/",
    "palette": {
     "accent": "#B1E751",
-    "bg": "#2E1F53"
+    "bg": "#E3D4F5"
    }
   },
   {
@@ -67,7 +67,7 @@
    "rig": "assets/characters/grunge/",
    "palette": {
     "accent": "#E8AE35",
-    "bg": "#C76A47"
+    "bg": "#F3D9B8"
    }
   },
   {
@@ -81,7 +81,7 @@
    "rig": "assets/characters/glamrock/",
    "palette": {
     "accent": "#FAC530",
-    "bg": "#491949"
+    "bg": "#FFA8C0"
    }
   },
   {
@@ -95,7 +95,7 @@
    "rig": "assets/characters/pop80/",
    "palette": {
     "accent": "#F83695",
-    "bg": "#00BFC0"
+    "bg": "#FFE3A3"
    }
   },
   {
@@ -109,128 +109,128 @@
    "rig": "assets/characters/reggae/",
    "palette": {
     "accent": "#448E4E",
-    "bg": "#F9D252"
+    "bg": "#C8EFD9"
    }
   },
   {
-   "id": "ballerina-g",
+   "id": "ballerina-px",
    "name": "Classical Ballerina",
    "tagline": "Move with grace.",
    "premium": false,
    "music": "ballerina",
    "musicLabel": "Classical",
-   "card": "ballerina",
-   "rig": "assets/characters/ballerina-g/",
+   "card": "ballerina-px",
+   "rig": "assets/characters/ballerina-px/",
    "palette": {
     "accent": "#F27BA6",
-    "bg": "#C7E4F0"
+    "bg": "#CFE3F7"
    },
-   "series": "gouache"
+   "series": "pixel"
   },
   {
-   "id": "disco-g",
+   "id": "disco-px",
    "name": "Disco",
    "tagline": "Own the dance floor.",
    "premium": false,
    "music": "disco",
    "musicLabel": "Disco",
-   "card": "disco",
-   "rig": "assets/characters/disco-g/",
+   "card": "disco-px",
+   "rig": "assets/characters/disco-px/",
    "palette": {
     "accent": "#DE1376",
-    "bg": "#F5B817"
+    "bg": "#F9C9D8"
    },
-   "series": "gouache"
+   "series": "pixel"
   },
   {
-   "id": "hiphop-g",
+   "id": "hiphop-px",
    "name": "Hip Hop",
    "tagline": "Find your flow.",
    "premium": false,
    "music": "hiphop",
    "musicLabel": "Hip-hop",
-   "card": "hiphop",
-   "rig": "assets/characters/hiphop-g/",
+   "card": "hiphop-px",
+   "rig": "assets/characters/hiphop-px/",
    "palette": {
     "accent": "#1B5EF1",
-    "bg": "#EFB01E"
+    "bg": "#FFE3A3"
    },
-   "series": "gouache"
+   "series": "pixel"
   },
   {
-   "id": "clubber-g",
+   "id": "clubber-px",
    "name": "Clubber",
    "tagline": "Turn it up.",
    "premium": true,
    "music": "clubber",
    "musicLabel": "Club / electronic",
-   "card": "clubber",
-   "rig": "assets/characters/clubber-g/",
+   "card": "clubber-px",
+   "rig": "assets/characters/clubber-px/",
    "palette": {
     "accent": "#B1E751",
-    "bg": "#2E1F53"
+    "bg": "#D9CCF5"
    },
-   "series": "gouache"
+   "series": "pixel"
   },
   {
-   "id": "grunge-g",
+   "id": "grunge-px",
    "name": "90's Grunge",
    "tagline": "Do it your way.",
    "premium": false,
    "music": "grunge",
    "musicLabel": "90s grunge",
-   "card": "grunge",
-   "rig": "assets/characters/grunge-g/",
+   "card": "grunge-px",
+   "rig": "assets/characters/grunge-px/",
    "palette": {
     "accent": "#E8AE35",
-    "bg": "#C76A47"
+    "bg": "#F3D9B8"
    },
-   "series": "gouache"
+   "series": "pixel"
   },
   {
-   "id": "glamrock-g",
+   "id": "glamrock-px",
    "name": "Glam Rock",
    "tagline": "Born to shine.",
    "premium": true,
    "music": "glamrock",
    "musicLabel": "Glam rock",
-   "card": "glamrock",
-   "rig": "assets/characters/glamrock-g/",
+   "card": "glamrock-px",
+   "rig": "assets/characters/glamrock-px/",
    "palette": {
     "accent": "#FAC530",
-    "bg": "#491949"
+    "bg": "#F6C8E8"
    },
-   "series": "gouache"
+   "series": "pixel"
   },
   {
-   "id": "pop80-g",
+   "id": "pop80-px",
    "name": "80's Pop",
    "tagline": "Get energized.",
    "premium": false,
    "music": "pop80",
    "musicLabel": "80s pop",
-   "card": "pop80",
-   "rig": "assets/characters/pop80-g/",
+   "card": "pop80-px",
+   "rig": "assets/characters/pop80-px/",
    "palette": {
     "accent": "#F83695",
-    "bg": "#00BFC0"
+    "bg": "#BFEBDD"
    },
-   "series": "gouache"
+   "series": "pixel"
   },
   {
-   "id": "reggae-g",
+   "id": "reggae-px",
    "name": "Reggae",
    "tagline": "Take it easy.",
    "premium": false,
    "music": "reggae",
    "musicLabel": "Reggae",
-   "card": "reggae",
-   "rig": "assets/characters/reggae-g/",
+   "card": "reggae-px",
+   "rig": "assets/characters/reggae-px/",
    "palette": {
     "accent": "#448E4E",
-    "bg": "#F9D252"
+    "bg": "#F7C2C2"
    },
-   "series": "gouache"
+   "series": "pixel"
   }
  ]
 }

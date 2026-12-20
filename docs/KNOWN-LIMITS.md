@@ -30,3 +30,8 @@
 ## v6.4
 - Plain-text share messages cannot hide a link behind a word; the URL itself is shown and becomes clickable in most chat apps.
 - Not tested on real phones: vertical page snapping with the horizontal carousel inside (verified in desktop Chromium with wheel scrolling and a 390x844 viewport).
+
+## v6.6
+- The pixel look (10c) is computed per frame on the phone (about 2–4 ms in a desktop browser; not measured on phones). If a phone is slow, the fallback is to remove `"pixel"` from the character file.
+- Face dots, mouth and small hair details are limited to about one grid cell (about 24 canvas units); anything smaller disappears in the pixel row.
+- The model download shows real progress only when the server reports the file size (Google's CDN does); otherwise the bar uses an estimate.
