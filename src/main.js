@@ -67,7 +67,7 @@ $("bGo").onclick = () => { trackEvent("lets_dance_clicked"); show("chars"); };
 /* ---------- character carousel ---------- */
 let hearing = false;
 function setHear(on) { hearing = on; $("bHear").querySelector("svg use").setAttribute("href", on ? "#i-pause" : "#i-music"); $("cMusic").textContent = (on ? STR["chars.stop"] + " · " : STR["chars.preview"] + " · ") + (ST.char ? ST.char.musicLabel : ""); }
-let fcount = 0, pageNow = 0; const ROWS = [], rowSel = [], rowIdx = [], cars = []; // one full-screen page per style series (chars.json "series"); swipe sideways for characters, scroll down for more styles
+let fcount = 0, pageNow = 0, pageLock = 0; const ROWS = [], rowSel = [], rowIdx = [], cars = []; // one full-screen page per style series (chars.json "series"); swipe sideways for characters, scroll down for more styles
 const rowOf = ch => ROWS.indexOf(ch.series || "flat");
 function setPage(r, byUser) {
   pageNow = r; const dots = $("pgDots").children; for (let i = 0; i < dots.length; i++) dots[i].classList.toggle("on", i === r); $("bMore").classList.toggle("off", r >= ROWS.length - 1);
@@ -81,14 +81,17 @@ async function enterChars() {
       if (ch.premium) { const bd = document.createElement("span"); bd.className = "badge"; bd.innerHTML = '<svg><use href="#i-lock"/></svg>PLUS'; b.append(bd); }
       b.onclick = () => { if (selIdx !== i) { pick(i, true); } else if (locked(ch)) openSheet(ch, "character"); }; cars[r].append(b); slides.push({ b, cv, ch, S: null, row: r }); rowIdx[r].push(i); });
     cars.forEach((car, r) => { rowSel[r] = rowIdx[r][0]; let tm; car.addEventListener("scroll", () => { clearTimeout(tm); tm = setTimeout(() => { const mid = car.scrollLeft + car.clientWidth / 2; let bi = rowIdx[r][0], bd = 1e9; for (const i of rowIdx[r]) { const s = slides[i], d = Math.abs(s.b.offsetLeft + s.b.offsetWidth / 2 - mid); if (d < bd) { bd = d; bi = i; } } if (screen !== "chars") return; if (bi !== selIdx) pick(bi); else rowSel[r] = bi; }, 60); }); });
-    let ptm; pages.addEventListener("scroll", () => { clearTimeout(ptm); ptm = setTimeout(() => { if (screen === "chars") setPage(Math.round(pages.scrollTop / Math.max(1, pages.clientHeight)), true); }, 90); });
+    let ptm; pages.addEventListener("scroll", () => { clearTimeout(ptm); ptm = setTimeout(() => { if (screen !== "chars" || performance.now() < pageLock) return; const r = Math.round(pages.scrollTop / Math.max(1, pages.clientHeight)); if (r !== pageNow) setPage(r, true); }, 90); });
     $("bMore").onclick = () => pages.scrollTo({ top: (pageNow + 1) * pages.clientHeight, behavior: RM ? "auto" : "smooth" });
     $("pgDots").hidden = $("bMore").hidden = ROWS.length < 2;
   }
   txt("cTitle", "chars.title"); txt("cMore", "chars.more"); pick(Math.max(0, chars.indexOf(ST.char)), "instant");
 }
+// The pixel theme changes fonts, so the page can shift while the pages are scroll-snapped. Hold the scroll handler for a moment and snap back to the
+// page that was picked, otherwise the shift reads as "scrolled to the other page" and the two themes keep swapping (flicker, then a stuck screen).
+function realign(r) { pageLock = performance.now() + 700; const pages = $("pages"), go = () => { const top = r * pages.clientHeight; if (Math.abs(pages.scrollTop - top) > 2) pages.scrollTo({ top, behavior: "instant" }); }; requestAnimationFrame(() => { go(); requestAnimationFrame(go); }); setTimeout(go, 350); }
 async function pick(i, scroll) {
-  selIdx = i; const ch = chars[i], r = rowOf(ch); rowSel[r] = i; ST.char = ch; ST.cardId = ch.card; greetFor(ch); palette(ch); setPage(r, false);
+  selIdx = i; const ch = chars[i], r = rowOf(ch); rowSel[r] = i; ST.char = ch; ST.cardId = ch.card; greetFor(ch); const wasPx = document.body.classList.contains("px"); palette(ch); setPage(r, false); if (wasPx !== document.body.classList.contains("px")) realign(r);
   slides.forEach((s, j) => s.b.classList.toggle("sel", j === i)); if (scroll) slides[i].b.scrollIntoView({ inline: "center", block: "nearest", behavior: RM || scroll === "instant" ? "auto" : "smooth" });
   $("cName").textContent = ch.name; $("cTag").textContent = ch.tagline; $("bPick").textContent = locked(ch) ? STR["chars.locked"] : `${STR["chars.dance"]} ${ch.name}`; setHear(hearing); player.preload(ch.music); if (hearing) player.play(ch.music);
   trackEvent("character_selected", { id: ch.id }); for (let k = 0; k < rowIdx.length; k++) { const c = rowSel[k], pos = rowIdx[k].indexOf(c); for (const j of [rowIdx[k][pos - 1], c, rowIdx[k][pos + 1]]) if (slides[j] && !slides[j].S) mkScene(slides[j].ch.card, slides[j].ch, { brand: false, mode: "studio" }).then(S => { slides[j].S = S; draw(slides[j].cv, S, 0, demoPose(0, j * .7)); }); }
@@ -335,6 +338,7 @@ async function boot() {
   [T, { characters: chars }, styles] = await Promise.all(["config/theme.json", "config/characters.json", "config/music.json"].map(u => fetch(u).then(r => r.json()))); STR = T.strings; player = new MusicPlayer(styles); cardIds = chars.map(c => c.card);
   const r = document.documentElement.style; r.setProperty("--display", `"${T.fonts.display}","Rubik","Arial Black",Georgia,serif`); r.setProperty("--ui", `"${T.fonts.ui}",system-ui,sans-serif`);
   $("hH1").textContent = STR["home.h1"]; $("hSub").textContent = STR["home.sub"]; $("hSub2").textContent = STR["home.sub2"]; $("bGo").textContent = STR["home.cta"]; $("hSteps").innerHTML = STR["home.steps"].map((s, i) => `<li><i><svg><use href="#${["i-choose", "i-dance", "i-share"][i]}"/></svg></i>${s}</li>`).join("");
+  for (const f of ["400 20px \"Archivo Black\"", "700 20px \"Silkscreen\"", "700 20px \"Space Mono\""]) document.fonts.load(f).catch(() => {}); // load the UI fonts up front so a theme switch does not reflow later
   greetFor.D = await designsConfig(); ST.char = chars[0]; ST.cardId = chars[0].card; greetFor(chars[0]); trackEvent("app_opened"); show("home"); requestAnimationFrame(frame); window.__dad = { ST, st, show, chars, get T() { return T; }, trackEvent };
 }
 boot().catch(e => { document.body.innerHTML = "<p style='padding:24px;font-family:sans-serif'>Couldn’t start the app: " + e.message + "</p>"; console.error(e); });

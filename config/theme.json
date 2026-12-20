@@ -148,6 +148,7 @@
  },
  "poseModel": {
   "preferred": "heavy",
+  "mobilePreferred": "full",
   "minConfidence": 0.5,
   "variants": {
    "full": {

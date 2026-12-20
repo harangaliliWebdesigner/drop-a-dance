@@ -155,13 +155,21 @@ h1{font-size:clamp(2rem,9vw,2.9rem);line-height:.95}h2{font-size:1.6rem}.cname{f
 body.px{--display:"Silkscreen","Rubik",monospace!important;--r:0px;--frame:0 0 0 4px #111,8px 8px 0 4px #111}
 body.px h1,body.px h2,body.px .cname{font-weight:700;letter-spacing:0}
 body.px .cname{font-size:1.7rem}
-body.px .btn{border-radius:0;border:3px solid #111;box-shadow:4px 4px 0 #111;font-weight:700}
-body.px .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 #111}
+body.px .btn{border-radius:0;box-shadow:inset 0 0 0 3px #111,4px 4px 0 #111;font-weight:700}
+body.px .btn:active{transform:translate(4px,4px);box-shadow:inset 0 0 0 3px #111}
 body.px .btn.big{font-size:1.05rem}
 body.px .btn.ico{border-radius:0}
-body.px .chip,body.px .pill,body.px .timer{border-radius:0;box-shadow:3px 3px 0 #111;border:2px solid #111}
+body.px .chip,body.px .pill,body.px .timer{border-radius:0;box-shadow:inset 0 0 0 2px #111,3px 3px 0 #111}
 body.px .fld input,body.px .fld textarea,body.px .tpl,body.px .tl,body.px .tl canvas,body.px .bar,body.px .rowlbl{border-radius:0}
 body.px .tl .win,body.px .tl .hd{border-radius:0}
 body.px .stagebox,body.px .phone,body.px .vid{margin:4px}
 body.px .stagebox canvas,body.px .slide canvas{image-rendering:pixelated}
 @media (prefers-reduced-motion:reduce){.wm .dot{animation:none}}
+
+/* v6.7.1: the pick screen keeps the same size in both themes (editorial and pixel), so switching the theme never moves the snapped pages */
+#chars h2{height:1.9rem;line-height:1.9rem;font-size:1.5rem;white-space:nowrap;overflow:hidden;text-align:center}
+#chars .cname{height:2em;line-height:1;font-size:1.75rem;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+#chars .ctag{height:1.3em;line-height:1.3em;overflow:hidden}
+#chars .chip{height:40px}
+#chars #bPick{height:64px;min-height:64px;padding:6px 18px;font-size:1rem;line-height:1.1;overflow:hidden}
+#chars .wm.sm{height:30px;line-height:30px;padding:0}
